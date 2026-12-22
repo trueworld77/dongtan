@@ -17,7 +17,7 @@ API = {
 }
 DONGTAN_GU, BYEONGJEOM_GU, GUNPO = "41597", "41595", "41410"
 SANBON_DONGS = {"산본동", "금정동"}  # 군포시에서는 이 법정동만 가져옴
-DONGTAN1_DONGS = {"반송동", "석우동"}  # 나머지 동탄구 법정동은 동탄2로 분류
+DONGTAN1_DONGS = {"반송동", "석우동", "능동"}  # 나머지 동탄구 법정동은 동탄2로 분류
 
 
 def area_name(code, dong):
