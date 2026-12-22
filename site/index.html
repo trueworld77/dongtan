@@ -16,11 +16,30 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:13px
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}td:nth-child(2),th:nth-child(2){text-align:left}
 .item{padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.line{display:flex;justify-content:space-between;gap:8px}.bar{height:10px;border-radius:5px;background:var(--ac);margin:4px 0 6px}.act{display:inline-block;font:inherit;font-size:13px;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin:4px 6px 0 0}
 #demo{display:none;background:#ffe8a3;color:#4a3800;border-radius:8px;padding:10px;margin-top:10px}
+
+:root{--bg:#f2f4f8;--card:#fff;--line:#e8ebf2;--ac:#2f62e8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#1a1f29;--line:#2a313e;--ac:#6f9bff}}
+header{background:linear-gradient(135deg,#1b3a8f,#2f6ae8 60%,#21a2c4);color:#fff;border-radius:18px;padding:22px 20px;margin-bottom:6px}
+header h1{font-size:23px;letter-spacing:-.5px}header small{color:#dbe6ff}
+h2{font-size:16px;letter-spacing:-.3px}
+.card{border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 12px rgba(20,35,80,.06)}
+button,select,input{border-radius:12px}
+#area{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin:4px 0;flex-wrap:nowrap}#area button{flex:1;border-radius:99px}
+.kpi .card{border-top:3px solid var(--ac)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.col{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px;background:transparent;border:2px solid transparent;border-radius:14px;min-width:0;cursor:pointer;color:var(--fg);font-weight:400}
+#area button,.col{touch-action:manipulation}
+.col[aria-pressed=true]{background:color-mix(in srgb,var(--c) 12%,var(--card));border-color:var(--c);color:var(--fg)}
+.col b{font-size:15px;white-space:nowrap}.stick{height:130px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.stick i{display:block;width:60%;max-width:56px;border-radius:10px 10px 4px 4px;background:var(--c)}
+.col span{font-size:12px;color:var(--mut);white-space:nowrap}
+.detail{margin-top:12px;padding:14px;border-radius:14px;background:var(--bg);border-left:4px solid var(--c)}
+.detail strong{font-size:17px;display:block}
 </style></head><body><main>
-<h1>동탄·병점 아파트 실거래가</h1><small id="updated"></small>
+<header><h1>동탄·병점 아파트 실거래가</h1><small id="updated"></small></header>
 <div id="demo">지금 보이는 숫자는 화면 확인용 <b>가짜 예시 데이터</b>입니다. 실거래가가 아닙니다.</div>
-<div class="row" id="area"></div><div class="card"><h2 id="newTitle">새로 확인된 거래</h2><div class="row" id="ntype"></div><div class="scroll" id="news"></div><button id="more" hidden></button></div>
-<div class="card"><h2 id="topTitle">타입별 최고가 (매매, 최근 3개월)</h2><div id="top"></div></div>
+<div class="row" id="area"></div><div class="card"><h2 id="topTitle">타입별 최고가 (매매, 최근 3개월)</h2><div id="top"></div></div>
+<div class="card"><h2 id="newTitle">새로 확인된 거래</h2><div class="row" id="ntype"></div><div class="scroll" id="news"></div><button id="more" hidden></button></div>
 <h2 style="margin-top:24px">거래 동향</h2><div class="row" id="type"></div>
 <div class="row"><select id="size" aria-label="면적"><option value="0,9999">전체 면적</option><option value="0,60">60㎡ 미만</option><option value="60,86" selected>60~85㎡</option><option value="86,9999">85㎡ 초과</option></select>
 <input id="q" placeholder="단지명 검색" aria-label="단지명 검색"></div>
@@ -30,14 +49,14 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:13px
 <div class="card"><h2>최근 거래</h2><div class="scroll" id="list"></div></div>
 <small>출처: 국토교통부 실거래가 공개시스템. 신고 기한(계약 후 30일) 때문에 최근 두 달은 건수가 적게 보일 수 있습니다. 중위가격은 거래된 단지 구성에 따라 달라지며 시세와 다를 수 있습니다.</small>
 </main><script>
-const $=id=>document.getElementById(id), S={area:"전체",type:"매매",nt:"매매",all:false,open:null};
+const $=id=>document.getElementById(id), S={area:"전체",type:"매매",nt:"매매",all:false,open:2,flow:false};
 let D=[], MS=[], UPDATED="";
 const TODAY=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Seoul"});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const eok=v=>v==null?"-":v>=10000?+(v/10000).toFixed(2)+"억":v.toLocaleString()+"만";
 const med=a=>{if(!a.length)return null;a=[...a].sort((x,y)=>x-y);const h=a.length>>1;return Math.round(a.length%2?a[h]:(a[h-1]+a[h])/2)};
 function buttons(id,key,list){$(id).innerHTML=list.map(v=>`<button aria-pressed="${S[key]===v}">${v}</button>`).join("");
-  [...$(id).children].forEach(b=>b.onclick=()=>{S[key]=b.textContent;buttons(id,key,list);if(key==="area"){S.open=null;S.all=false;drawTop()}if(key!=="type"){drawNew()}if(key!=="nt"){draw()}})}
+  [...$(id).children].forEach(b=>b.onclick=()=>{S[key]=b.textContent;buttons(id,key,list);if(key==="area"){S.open=2;S.all=false;drawTop()}if(key!=="type"){drawNew()}if(key!=="nt"){draw()}})}
 function chart(id,vals,h,bar,fmt){
   const have=vals.filter(v=>v!=null); if(!have.some(v=>v>0)){$(id).innerHTML='<text x="300" y="70" text-anchor="middle">거래 없음</text>';return}
   const hi=Math.max(...have), lo=bar?0:Math.min(...have), span=hi-lo||1, w=600/vals.length;
@@ -71,17 +90,20 @@ function drawTop(){
   const best=BANDS.map(([n,a,b])=>sales.filter(r=>r.m2>=a&&r.m2<b&&r.date>=from).reduce((x,r)=>!x||r.price>x.price?r:x,null));
   const hi=Math.max(1,...best.map(r=>r?r.price:0));
   $("topTitle").textContent=`${S.area} 타입별 최고가 (매매, 최근 3개월)`;
-  $("top").innerHTML=BANDS.map(([n],i)=>{const r=best[i];
-    if(!r)return `<div class="item"><b>${n}</b> <span class="mut">거래 없음</span></div>`;
-    const map="https://map.naver.com/p/search/"+encodeURIComponent(`화성 ${r.dong} ${r.apt}`);
-    return `<div class="item"><div class="line"><b>${n}</b><b>${eok(r.price)}</b></div><div class="bar" style="width:${r.price/hi*100}%"></div>
-    <div>${esc(r.apt)} <small>${esc(r.dong)} · ${r.m2.toFixed(1)}㎡ · ${esc(r.floor)}층 · ${r.date.slice(2)}</small></div>
-    <a class="act" href="${map}" target="_blank" rel="noopener">📍 지도 보기</a><button class="act" data-i="${i}" aria-expanded="${S.open===i}">📈 가격 흐름</button>
-    ${S.open===i?'<small style="display:block;margin-top:8px">같은 단지·타입의 월별 매매 중위가 (억원)</small><svg id="flow" viewBox="0 0 600 190"></svg>':""}</div>`}).join("");
-  $("top").querySelectorAll("button[data-i]").forEach(el=>el.onclick=()=>{const i=+el.dataset.i;S.open=S.open===i?null:i;drawTop()});
-  if(S.open!=null&&best[S.open]){const r=best[S.open],[,a,b]=BANDS[S.open];
-    const same=sales.filter(x=>x.apt===r.apt&&x.dong===r.dong&&x.m2>=a&&x.m2<b);
-    chart("flow",MS.map(k=>med(same.filter(x=>x.date.startsWith(k)).map(x=>x.price))),190,false,v=>(v/10000).toFixed(2));}
+  if(!best[S.open])S.open=Math.max(0,best.findIndex(Boolean));
+  const colors=["#14a38b","#2f62e8","#7c55e0","#e8743b"], r=best[S.open];
+  let h='<div class="cols">'+BANDS.map(([n],i)=>{const x=best[i];
+    return `<button class="col" style="--c:${colors[i]}" data-i="${i}" aria-pressed="${!!x&&S.open===i}" ${x?"":"disabled"}><b>${x?eok(x.price):"-"}</b><div class="stick"><i style="height:${x?x.price/hi*100:0}%"></i></div><span>${n.replace(" 이상","↑")}</span></button>`}).join("")+'</div>';
+  if(r){const map="https://map.naver.com/p/search/"+encodeURIComponent(`화성 ${r.dong} ${r.apt}`);
+    h+=`<div class="detail" style="--c:${colors[S.open]}"><strong>${esc(r.apt)}</strong><small>${esc(r.dong)} · ${r.m2.toFixed(1)}㎡ · ${esc(r.floor)}층 · ${r.date.slice(2)} 계약</small><br>
+    <a class="act" href="${map}" target="_blank" rel="noopener">📍 지도 보기</a><button class="act" id="flowBtn" aria-expanded="${S.flow}">📈 가격 흐름</button>
+    ${S.flow?'<small style="display:block;margin-top:8px">같은 단지·타입의 월별 매매 중위가 (억원)</small><svg id="flow" viewBox="0 0 600 190"></svg>':""}</div>`}
+  else h+='<p class="mut">최근 3개월 거래가 없습니다.</p>';
+  $("top").innerHTML=h;
+  $("top").querySelectorAll("button[data-i]").forEach(el=>el.onclick=()=>{S.open=+el.dataset.i;drawTop()});
+  if(r){$("flowBtn").onclick=()=>{S.flow=!S.flow;drawTop()};
+    if(S.flow){const [,a,b]=BANDS[S.open], same=sales.filter(x=>x.apt===r.apt&&x.dong===r.dong&&x.m2>=a&&x.m2<b);
+      chart("flow",MS.map(k=>med(same.filter(x=>x.date.startsWith(k)).map(x=>x.price))),190,false,v=>(v/10000).toFixed(2));}}
 }
 function draw(){
   const [a,b]=$("size").value.split(",").map(Number), q=$("q").value.trim();
