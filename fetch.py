@@ -15,11 +15,14 @@ API = {
     "trade": "/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev",
     "rent": "/RTMSDataSvcAptRent/getRTMSDataSvcAptRent",
 }
-DONGTAN_GU, BYEONGJEOM_GU = "41597", "41595"
+DONGTAN_GU, BYEONGJEOM_GU, GUNPO = "41597", "41595", "41410"
+SANBON_DONGS = {"산본동", "금정동"}  # 군포시에서는 이 법정동만 가져옴
 DONGTAN1_DONGS = {"반송동", "석우동"}  # 나머지 동탄구 법정동은 동탄2로 분류
 
 
 def area_name(code, dong):
+    if code == GUNPO:
+        return "산본" if dong in SANBON_DONGS else None
     if code == BYEONGJEOM_GU:
         return "병점"
     return "동탄1" if dong in DONGTAN1_DONGS else "동탄2"
@@ -48,8 +51,11 @@ def parse(xml_bytes, kind, code):
         if v.get("cdealType") == "O":  # 계약 해제 건 제외
             continue
         dong = v.get("umdNm", "")
+        area = area_name(code, dong)
+        if area is None:
+            continue
         row = {
-            "r": area_name(code, dong),
+            "r": area,
             "dong": dong,
             "apt": v.get("aptNm", ""),
             "m2": number(v.get("excluUseAr")),
@@ -99,9 +105,11 @@ def mark_new(rows, old_rows, today):
     old = {}
     for r in old_rows:
         old.setdefault(row_key(r), []).append(r.get("seen"))
+    scope = lambda r: (r["r"], r["dong"] if r["r"] == "산본" else "")
+    known = {scope(r) for r in old_rows}  # 새로 추가한 지역은 첫 수집분을 새 거래로 치지 않음
     for r in rows:
         seen = old.get(row_key(r))
-        value = seen.pop() if seen else today
+        value = seen.pop() if seen else (today if scope(r) in known else None)
         if value:
             r["seen"] = value
 
@@ -111,7 +119,7 @@ def main():
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
     rows = []
     for ym in months(now, MONTHS):
-        for code in (DONGTAN_GU, BYEONGJEOM_GU):
+        for code in (DONGTAN_GU, BYEONGJEOM_GU, GUNPO):
             for kind in API:
                 rows += fetch(kind, code, ym, key)
     if not rows:

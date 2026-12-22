@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>동탄·병점 실거래가</title>
+<title>동탄·병점·산본 실거래가</title>
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--fg:#1b2330;--mut:#697386;--line:#e3e6ec;--ac:#1f5fd6;--bar:#c9d7f5}
 @media(prefers-color-scheme:dark){:root{--bg:#12151b;--card:#1b2029;--fg:#e8ebf0;--mut:#98a2b3;--line:#2c333f;--ac:#7aa5ff;--bar:#2e4170}}
@@ -45,7 +45,7 @@ button,select,input{border-radius:12px}
 .pod .stick{height:100px}.pod .nm{font-weight:700;font-size:13px;line-height:1.3;overflow-wrap:anywhere}.pod small{font-size:11px;line-height:1.4}.pod a{color:var(--ac);font-size:12px}
 #rank,#rtype,#rsort{flex-wrap:nowrap;margin:8px 0}#rank button{flex:1;padding:6px 2px;font-size:12px;word-break:keep-all}#rtype button,#rsort button{padding:5px 10px;font-size:13px}
 </style></head><body><main>
-<header><h1>동탄·병점 아파트 실거래가</h1><small id="updated"></small></header>
+<header><h1>동탄·병점·산본 아파트 실거래가</h1><small id="updated"></small></header>
 <div id="demo">지금 보이는 숫자는 화면 확인용 <b>가짜 예시 데이터</b>입니다. 실거래가가 아닙니다.</div>
 <div class="row" id="area"></div><div class="card"><h2 id="topTitle">타입별 최고가 (매매, 최근 3개월)</h2><div id="top"></div></div>
 <div class="card"><h2 id="recentTitle"></h2><div class="row" id="rtype"></div><div class="row" id="rsort"></div><div class="row"><select id="dongSel" aria-label="동네 선택" style="flex:1"></select></div><div id="recent"></div><small>계약일 최근 30일 거래 중 3건. NEW는 가장 최근 갱신에서 처음 확인된 거래입니다.</small></div>
@@ -61,8 +61,9 @@ button,select,input{border-radius:12px}
 <div class="card"><h2 id="newTitle">새로 확인된 거래</h2><div class="row" id="ntype"></div><div class="scroll" id="news"></div><button id="more" hidden></button></div>
 <small>출처: 국토교통부 실거래가 공개시스템. 신고 기한(계약 후 30일) 때문에 최근 두 달은 건수가 적게 보일 수 있습니다. 중위가격은 거래된 단지 구성에 따라 달라지며 시세와 다를 수 있습니다.</small>
 </main><script>
-const $=id=>document.getElementById(id), S={area:"전체",type:"매매",nt:"매매",all:false,open:2,flow:false,rank:"거래 많은 순",rt:"매매",rsort:"최신순",dong:""}, SORTS=["최신순","금액 높은 순"], RANKS=["거래 많은 순","평단가 높은 아파트","평단가 높은 동네"];
+const $=id=>document.getElementById(id), S={area:"동탄1",type:"매매",nt:"매매",all:false,open:2,flow:false,rank:"거래 많은 순",rt:"매매",rsort:"최신순",dong:""}, SORTS=["최신순","금액 높은 순"], RANKS=["거래 많은 순","평단가 높은 아파트","평단가 높은 동네"];
 let D=[], MS=[], UPDATED="";
+const city=r=>r.r==="산본"?"군포":"화성";
 const TODAY=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Seoul"});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const eok=v=>v==null?"-":v>=10000?+(v/10000).toFixed(2)+"억":v.toLocaleString()+"만";
@@ -106,7 +107,7 @@ function drawTop(){
   const colors=["#14a38b","#2f62e8","#7c55e0","#e8743b"], r=best[S.open];
   let h='<div class="cols">'+BANDS.map(([n],i)=>{const x=best[i];
     return `<button class="col" style="--c:${colors[i]}" data-i="${i}" aria-pressed="${!!x&&S.open===i}" ${x?"":"disabled"}><b>${x?eok(x.price):"-"}</b><div class="stick"><i style="height:${x?x.price/hi*100:0}%"></i></div><span>${n.replace(" 이상","↑")}</span></button>`}).join("")+'</div>';
-  if(r){const map="https://map.naver.com/p/search/"+encodeURIComponent(`화성 ${r.dong} ${r.apt}`);
+  if(r){const map="https://map.naver.com/p/search/"+encodeURIComponent(`${city(r)} ${r.dong} ${r.apt}`);
     h+=`<div class="detail" style="--c:${colors[S.open]}"><strong>${esc(r.apt)}</strong><small>${esc(r.dong)} · ${r.m2.toFixed(1)}㎡ · ${esc(r.floor)}층 · ${r.date.slice(2)} 계약</small><br>
     <a class="act" href="${map}" target="_blank" rel="noopener">📍 지도 보기</a><button class="act" id="flowBtn" aria-expanded="${S.flow}">📈 가격 흐름</button>
     ${S.flow?'<small style="display:block;margin-top:8px">같은 단지·타입의 월별 매매 중위가 (억원)</small><svg id="flow" viewBox="0 0 600 190"></svg>':""}</div>`}
@@ -131,13 +132,13 @@ function drawRank(){
   const top=groups.filter(x=>mode===0||x.n>=3).sort((a,b)=>mode===0?b.n-a.n||b.py-a.py:b.py-a.py).slice(0,3);
   $("bestTitle").textContent=`${S.area} BEST 3`;
   $("best").innerHTML=(pods(top.map(x=>({h:mode===0?x.n:x.py,value:mode===0?x.n+"건":eok(x.py),name:mode===2?x.f.dong:x.f.apt,
-    q:x.f.dong+(mode===2?"":" "+x.f.apt),sub:`${mode===2?"":esc(x.f.dong)+"<br>"}${mode===0?"평단가 "+eok(x.py):x.n+"건"}`})))||'<span class="mut">해당하는 거래가 없습니다.</span>')
+    q:city(x.f)+" "+x.f.dong+(mode===2?"":" "+x.f.apt),sub:`${mode===2?"":esc(x.f.dong)+"<br>"}${mode===0?"평단가 "+eok(x.py):x.n+"건"}`})))||'<span class="mut">해당하는 거래가 없습니다.</span>')
     +(mode===0?"":'<small>3건 이상 거래된 곳만 비교합니다.</small>');
 }
 function pods(list){
   if(!list.length)return "";
   const hi=Math.max(1,...list.map(x=>x.h)), colors=["#2f62e8","#14a38b","#e8743b"];
-  return '<div class="pods">'+list.map((x,i)=>`<div class="col pod" style="--c:${colors[i]}"><small><b>${i+1}위</b></small><b>${x.value}</b><div class="stick"><i style="height:${x.h/hi*100}%"></i></div><div class="nm">${esc(x.name)}${x.fresh?'<span class="new">NEW</span>':""}</div><small>${x.sub}</small><a href="https://map.naver.com/p/search/${encodeURIComponent("화성 "+x.q)}" target="_blank" rel="noopener">지도</a></div>`).join("")+'</div>';
+  return '<div class="pods">'+list.map((x,i)=>`<div class="col pod" style="--c:${colors[i]}"><small><b>${i+1}위</b></small><b>${x.value}</b><div class="stick"><i style="height:${x.h/hi*100}%"></i></div><div class="nm">${esc(x.name)}${x.fresh?'<span class="new">NEW</span>':""}</div><small>${x.sub}</small><a href="https://map.naver.com/p/search/${encodeURIComponent(x.q)}" target="_blank" rel="noopener">지도</a></div>`).join("")+'</div>';
 }
 function drawRecent(){
   const [y,m,d]=UPDATED.split(/[- ]/).map(Number), c=new Date(y,m-1,d-30);
@@ -151,7 +152,7 @@ function drawRecent(){
   const isNew=r=>last&&r.seen===last;
   const top=inArea.filter(r=>!S.dong||r.dong===S.dong).sort((a,b)=>S.rsort==="최신순"?(isNew(b)?1:0)-(isNew(a)?1:0)||b.date.localeCompare(a.date)||b.price-a.price:b.price-a.price).slice(0,3);
   $("recentTitle").textContent=`${S.area} 동네별 최근 실거래 BEST 3`;
-  $("recent").innerHTML=pods(top.map(r=>({h:r.price,value:eok(r.price),name:r.apt,fresh:isNew(r),q:r.dong+" "+r.apt,
+  $("recent").innerHTML=pods(top.map(r=>({h:r.price,value:eok(r.price),name:r.apt,fresh:isNew(r),q:city(r)+" "+r.dong+" "+r.apt,
     sub:`${r.rent?"월 "+r.rent+"만<br>":""}${esc(r.dong)}<br>${Math.round(r.m2)}㎡ · ${esc(r.floor)}층<br>${r.date.slice(5)}`})))||'<span class="mut">최근 30일 거래가 없습니다.</span>';
 }
 function draw(){
@@ -179,7 +180,7 @@ function draw(){
 function demo(){
   const out=[],now=new Date();
   for(let i=0;i<900;i++){
-    const d=new Date(now.getFullYear(),now.getMonth()-i%13,1+i%20), t=["매매","전세","월세"][Math.floor(i/13)%3], r=["동탄1","동탄2","병점"][Math.floor(i/39)%3];
+    const d=new Date(now.getFullYear(),now.getMonth()-i%13,1+i%20), t=["매매","전세","월세"][Math.floor(i/13)%3], r=["동탄1","동탄2","병점","산본"][Math.floor(i/39)%4];
     out.push({r,dong:"예시동",apt:"예시아파트 "+"ABCDE"[i%5],m2:[59,84,101][Math.floor(i/117)%3],floor:1+i%25,t,
       date:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,
       price:t==="매매"?50000+(i*37)%9000:t==="전세"?30000+(i*29)%6000:5000,rent:t==="월세"?100+i%40:0})}
@@ -188,7 +189,7 @@ function demo(){
 function start(data){
   D=data.rows; UPDATED=data.updated; const [y,m]=data.updated.split("-").map(Number);
   MS=[...Array(13)].map((_,i)=>{const d=new Date(y,m-13+i,1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`});
-  buttons("area","area",["전체","동탄1","동탄2","병점"]);buttons("type","type",["매매","전세","월세"]);buttons("ntype","nt",["매매","전세","월세"]);
+  buttons("area","area",["동탄1","동탄2","병점","산본"]);buttons("type","type",["매매","전세","월세"]);buttons("ntype","nt",["매매","전세","월세"]);
   $("size").onchange=$("q").oninput=draw;buttons("rank","rank",RANKS);buttons("rtype","rt",["매매","전세","월세"]);buttons("rsort","rsort",SORTS);drawRecent();drawNew();drawTop();drawRank();draw();
 }
 fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()})
