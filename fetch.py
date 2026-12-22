@@ -90,6 +90,22 @@ def fetch(kind, code, ym, key):
         page += 1
 
 
+def row_key(r):
+    return tuple(r[k] for k in ("t", "r", "dong", "apt", "m2", "floor", "date", "price", "rent"))
+
+
+def mark_new(rows, old_rows, today):
+    """직전 목록에 없던 거래에 처음 확인한 날짜(seen)를 붙입니다."""
+    old = {}
+    for r in old_rows:
+        old.setdefault(row_key(r), []).append(r.get("seen"))
+    for r in rows:
+        seen = old.get(row_key(r))
+        value = seen.pop() if seen else today
+        if value:
+            r["seen"] = value
+
+
 def main():
     key = os.environ["SERVICE_KEY"].strip()
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
@@ -102,6 +118,9 @@ def main():
         raise RuntimeError("받은 거래가 0건입니다. 지역코드와 활용신청 상태를 확인하세요.")
     rows.sort(key=lambda x: x["date"], reverse=True)
     out = pathlib.Path("site/data.json")
+    if out.exists():  # 첫 실행은 비교 대상이 없어 새 거래 표시를 하지 않음
+        old_rows = json.loads(out.read_text(encoding="utf-8"))["rows"]
+        mark_new(rows, old_rows, now.strftime("%Y-%m-%d"))
     out.write_text(json.dumps({"updated": now.strftime("%Y-%m-%d %H:%M"), "rows": rows},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(rows)}건 저장")
