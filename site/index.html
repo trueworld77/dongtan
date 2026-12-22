@@ -39,10 +39,16 @@ button,select,input{border-radius:12px}
 .no{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;background:var(--ac)}
 .rk>div{flex:1;min-width:0}.rk .v{flex:none;text-align:right;font-weight:700}
 .meter{height:8px;border-radius:4px;background:var(--line);margin-top:5px}.meter i{display:block;height:100%;border-radius:4px;background:var(--ac)}
+.new{display:inline-block;background:#e5484d;color:#fff;border-radius:6px;font-size:11px;font-weight:700;padding:0 6px;margin-left:6px}
+.pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.col.pod{cursor:default;border-color:var(--line);justify-content:flex-start;text-align:center;padding:10px 4px;gap:4px}
+.pod .stick{height:100px}.pod .nm{font-weight:700;font-size:13px;line-height:1.3;overflow-wrap:anywhere}.pod small{font-size:11px;line-height:1.4}.pod a{color:var(--ac);font-size:12px}
+#rank,#rtype,#rsort{flex-wrap:nowrap;margin:8px 0}#rank button{flex:1;padding:6px 2px;font-size:12px;word-break:keep-all}#rtype button,#rsort button{padding:5px 10px;font-size:13px}
 </style></head><body><main>
 <header><h1>동탄·병점 아파트 실거래가</h1><small id="updated"></small></header>
 <div id="demo">지금 보이는 숫자는 화면 확인용 <b>가짜 예시 데이터</b>입니다. 실거래가가 아닙니다.</div>
 <div class="row" id="area"></div><div class="card"><h2 id="topTitle">타입별 최고가 (매매, 최근 3개월)</h2><div id="top"></div></div>
+<div class="card"><h2 id="recentTitle"></h2><div class="row" id="rtype"></div><div class="row" id="rsort"></div><div class="row"><select id="dongSel" aria-label="동네 선택" style="flex:1"></select></div><div id="recent"></div><small>계약일 최근 30일 거래 중 3건. NEW는 가장 최근 갱신에서 처음 확인된 거래입니다.</small></div>
 <div class="card"><h2 id="bestTitle">단지 BEST 3</h2><div class="row" id="rank"></div><div id="best"></div></div>
 <small>매매, 최근 3개월 기준. 평단가는 <b>전용면적</b> 3.3㎡당 중위가격이라, 흔히 말하는 분양(공급)면적 평단가보다 높게 나옵니다.</small>
 <h2 id="trendTitle" style="margin-top:24px">거래 동향</h2><div class="row" id="type"></div>
@@ -55,14 +61,14 @@ button,select,input{border-radius:12px}
 <div class="card"><h2 id="newTitle">새로 확인된 거래</h2><div class="row" id="ntype"></div><div class="scroll" id="news"></div><button id="more" hidden></button></div>
 <small>출처: 국토교통부 실거래가 공개시스템. 신고 기한(계약 후 30일) 때문에 최근 두 달은 건수가 적게 보일 수 있습니다. 중위가격은 거래된 단지 구성에 따라 달라지며 시세와 다를 수 있습니다.</small>
 </main><script>
-const $=id=>document.getElementById(id), S={area:"전체",type:"매매",nt:"매매",all:false,open:2,flow:false,rank:"거래 많은 순"}, RANKS=["거래 많은 순","평단가 높은 아파트","평단가 높은 동네"];
+const $=id=>document.getElementById(id), S={area:"전체",type:"매매",nt:"매매",all:false,open:2,flow:false,rank:"거래 많은 순",rt:"매매",rsort:"최신순",dong:""}, SORTS=["최신순","금액 높은 순"], RANKS=["거래 많은 순","평단가 높은 아파트","평단가 높은 동네"];
 let D=[], MS=[], UPDATED="";
 const TODAY=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Seoul"});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const eok=v=>v==null?"-":v>=10000?+(v/10000).toFixed(2)+"억":v.toLocaleString()+"만";
 const med=a=>{if(!a.length)return null;a=[...a].sort((x,y)=>x-y);const h=a.length>>1;return Math.round(a.length%2?a[h]:(a[h-1]+a[h])/2)};
 function buttons(id,key,list){$(id).innerHTML=list.map(v=>`<button aria-pressed="${S[key]===v}">${v}</button>`).join("");
-  [...$(id).children].forEach(b=>b.onclick=()=>{S[key]=b.textContent;buttons(id,key,list);if(key==="rank"){drawRank();return}if(key==="area"){drawRank();S.open=2;S.all=false;drawTop()}if(key!=="type"){drawNew()}if(key!=="nt"){draw()}})}
+  [...$(id).children].forEach(b=>b.onclick=()=>{S[key]=b.textContent;buttons(id,key,list);if(key==="rank"){drawRank();return}if(key==="rt"||key==="rsort"){drawRecent();return}if(key==="area"){S.dong="";drawRecent();drawRank();S.open=2;S.all=false;drawTop()}if(key!=="type"){drawNew()}if(key!=="nt"){draw()}})}
 function chart(id,vals,h,bar,fmt){
   const have=vals.filter(v=>v!=null); if(!have.some(v=>v>0)){$(id).innerHTML='<text x="300" y="70" text-anchor="middle">거래 없음</text>';return}
   const hi=Math.max(...have), lo=bar?0:Math.min(...have), span=hi-lo||1, w=600/vals.length;
@@ -123,12 +129,30 @@ function drawRank(){
   const sales=recentSales(), mode=RANKS.indexOf(S.rank);
   const groups=mode===2?group(sales,r=>r.dong):group(sales,r=>r.dong+"|"+r.apt);
   const top=groups.filter(x=>mode===0||x.n>=3).sort((a,b)=>mode===0?b.n-a.n||b.py-a.py:b.py-a.py).slice(0,3);
-  const hi=Math.max(1,...top.map(x=>mode===0?x.n:x.py));
   $("bestTitle").textContent=`${S.area} BEST 3`;
-  $("best").innerHTML=(top.map((x,i)=>{const name=mode===2?x.f.dong:x.f.apt;
-    const map="https://map.naver.com/p/search/"+encodeURIComponent(`화성 ${x.f.dong}${mode===2?"":" "+x.f.apt}`);
-    return `<div class="rk"><span class="no">${i+1}</span><div><b>${esc(name)}</b><br><small>${mode===2?"":esc(x.f.dong)+" · "}<a href="${map}" target="_blank" rel="noopener" style="color:var(--ac)">지도</a></small><div class="meter"><i style="width:${(mode===0?x.n:x.py)/hi*100}%"></i></div></div><span class="v">${mode===0?x.n+"건":eok(x.py)}<br><small>${mode===0?"평단가 "+eok(x.py):x.n+"건"}</small></span></div>`}).join("")||'<span class="mut">해당하는 거래가 없습니다.</span>')
+  $("best").innerHTML=(pods(top.map(x=>({h:mode===0?x.n:x.py,value:mode===0?x.n+"건":eok(x.py),name:mode===2?x.f.dong:x.f.apt,
+    q:x.f.dong+(mode===2?"":" "+x.f.apt),sub:`${mode===2?"":esc(x.f.dong)+"<br>"}${mode===0?"평단가 "+eok(x.py):x.n+"건"}`})))||'<span class="mut">해당하는 거래가 없습니다.</span>')
     +(mode===0?"":'<small>3건 이상 거래된 곳만 비교합니다.</small>');
+}
+function pods(list){
+  if(!list.length)return "";
+  const hi=Math.max(1,...list.map(x=>x.h)), colors=["#2f62e8","#14a38b","#e8743b"];
+  return '<div class="pods">'+list.map((x,i)=>`<div class="col pod" style="--c:${colors[i]}"><small><b>${i+1}위</b></small><b>${x.value}</b><div class="stick"><i style="height:${x.h/hi*100}%"></i></div><div class="nm">${esc(x.name)}${x.fresh?'<span class="new">NEW</span>':""}</div><small>${x.sub}</small><a href="https://map.naver.com/p/search/${encodeURIComponent("화성 "+x.q)}" target="_blank" rel="noopener">지도</a></div>`).join("")+'</div>';
+}
+function drawRecent(){
+  const [y,m,d]=UPDATED.split(/[- ]/).map(Number), c=new Date(y,m-1,d-30);
+  const from=`${c.getFullYear()}-${String(c.getMonth()+1).padStart(2,"0")}-${String(c.getDate()).padStart(2,"0")}`;
+  const last=D.reduce((a,r)=>r.seen&&r.seen>a?r.seen:a,"");
+  const inArea=D.filter(r=>r.t===S.rt&&r.date>=from&&(S.area==="전체"||r.r===S.area));
+  const dongs=[...new Set(inArea.map(r=>r.dong))].sort();
+  if(!dongs.includes(S.dong))S.dong="";
+  $("dongSel").innerHTML=`<option value="">${S.area} 모든 동네</option>`+dongs.map(n=>`<option value="${esc(n)}"${n===S.dong?" selected":""}>${esc(n)}</option>`).join("");
+  $("dongSel").onchange=()=>{S.dong=$("dongSel").value;drawRecent()};
+  const isNew=r=>last&&r.seen===last;
+  const top=inArea.filter(r=>!S.dong||r.dong===S.dong).sort((a,b)=>S.rsort==="최신순"?(isNew(b)?1:0)-(isNew(a)?1:0)||b.date.localeCompare(a.date)||b.price-a.price:b.price-a.price).slice(0,3);
+  $("recentTitle").textContent=`${S.area} 동네별 최근 실거래 BEST 3`;
+  $("recent").innerHTML=pods(top.map(r=>({h:r.price,value:eok(r.price),name:r.apt,fresh:isNew(r),q:r.dong+" "+r.apt,
+    sub:`${r.rent?"월 "+r.rent+"만<br>":""}${esc(r.dong)}<br>${Math.round(r.m2)}㎡ · ${esc(r.floor)}층<br>${r.date.slice(5)}`})))||'<span class="mut">최근 30일 거래가 없습니다.</span>';
 }
 function draw(){
   $("trendTitle").textContent=`${S.area} 거래 동향`;
@@ -165,7 +189,7 @@ function start(data){
   D=data.rows; UPDATED=data.updated; const [y,m]=data.updated.split("-").map(Number);
   MS=[...Array(13)].map((_,i)=>{const d=new Date(y,m-13+i,1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`});
   buttons("area","area",["전체","동탄1","동탄2","병점"]);buttons("type","type",["매매","전세","월세"]);buttons("ntype","nt",["매매","전세","월세"]);
-  $("size").onchange=$("q").oninput=draw;buttons("rank","rank",RANKS);drawNew();drawTop();drawRank();draw();
+  $("size").onchange=$("q").oninput=draw;buttons("rank","rank",RANKS);buttons("rtype","rt",["매매","전세","월세"]);buttons("rsort","rsort",SORTS);drawRecent();drawNew();drawTop();drawRank();draw();
 }
 fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()})
  .then(d=>{$("updated").textContent="마지막 갱신 "+d.updated;start(d)})
