@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>동탄·병점 실거래가</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--fg:#1b2330;--mut:#697386;--line:#e3e6ec;--ac:#1f5fd6;--bar:#c9d7f5}
+@media(prefers-color-scheme:dark){:root{--bg:#12151b;--card:#1b2029;--fg:#e8ebf0;--mut:#98a2b3;--line:#2c333f;--ac:#7aa5ff;--bar:#2e4170}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:860px;margin:auto;padding:20px 16px}h1{font-size:22px;margin:0}h2{font-size:15px;margin:0 0 8px}small,.mut{color:var(--mut)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+button,select,input{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--card);font-weight:700}
+input{flex:1;min-width:150px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.kpi .card{margin:0}.kpi b{display:block;font-size:22px}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:13px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}td:nth-child(2),th:nth-child(2){text-align:left}
+#demo{display:none;background:#ffe8a3;color:#4a3800;border-radius:8px;padding:10px;margin-top:10px}
+</style></head><body><main>
+<h1>동탄·병점 아파트 실거래가</h1><small id="updated"></small>
+<div id="demo">지금 보이는 숫자는 화면 확인용 <b>가짜 예시 데이터</b>입니다. 실거래가가 아닙니다.</div>
+<div class="row" id="area"></div><div class="row" id="type"></div>
+<div class="row"><select id="size" aria-label="면적"><option value="0,9999">전체 면적</option><option value="0,60">60㎡ 미만</option><option value="60,86" selected>60~85㎡</option><option value="86,9999">85㎡ 초과</option></select>
+<input id="q" placeholder="단지명 검색" aria-label="단지명 검색"></div>
+<div class="kpi" id="kpi"></div>
+<div class="card"><h2>월별 중위가격 (억원)</h2><svg id="price" viewBox="0 0 600 190"></svg></div>
+<div class="card"><h2>월별 거래량 (건)</h2><svg id="count" viewBox="0 0 600 150"></svg></div>
+<div class="card"><h2>최근 거래</h2><div class="scroll" id="list"></div></div>
+<small>출처: 국토교통부 실거래가 공개시스템. 신고 기한(계약 후 30일) 때문에 최근 두 달은 건수가 적게 보일 수 있습니다. 중위가격은 거래된 단지 구성에 따라 달라지며 시세와 다를 수 있습니다.</small>
+</main><script>
+const $=id=>document.getElementById(id), S={area:"전체",type:"매매"};
+let D=[], MS=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const eok=v=>v==null?"-":v>=10000?+(v/10000).toFixed(2)+"억":v.toLocaleString()+"만";
+const med=a=>{if(!a.length)return null;a=[...a].sort((x,y)=>x-y);const h=a.length>>1;return Math.round(a.length%2?a[h]:(a[h-1]+a[h])/2)};
+function buttons(id,key,list){$(id).innerHTML=list.map(v=>`<button aria-pressed="${S[key]===v}">${v}</button>`).join("");
+  [...$(id).children].forEach(b=>b.onclick=()=>{S[key]=b.textContent;buttons(id,key,list);draw()})}
+function chart(id,vals,h,bar,fmt){
+  const have=vals.filter(v=>v!=null); if(!have.some(v=>v>0)){$(id).innerHTML='<text x="300" y="70" text-anchor="middle">거래 없음</text>';return}
+  const hi=Math.max(...have), lo=bar?0:Math.min(...have), span=hi-lo||1, w=600/vals.length;
+  const x=i=>w*i+w/2, y=v=>18+(h-48)*(1-(bar?v/hi:(v-lo)/span));
+  let s="",path="",pen="M";
+  vals.forEach((v,i)=>{
+    if(i%3===(vals.length-1)%3)s+=`<text x="${x(i)}" y="${h-4}" text-anchor="middle">${MS[i].slice(2).replace("-",".")}</text>`;
+    if(v==null){pen="M";return}
+    if(bar)s+=`<rect x="${x(i)-w*.3}" y="${y(v)}" width="${w*.6}" height="${h-30-y(v)}" rx="3" fill="var(--bar)"/>`;
+    else{path+=`${pen}${x(i)} ${y(v)}`;pen="L";s+=`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="var(--ac)"/>`}
+    s+=`<text x="${x(i)}" y="${y(v)-7}" text-anchor="middle">${fmt(v)}</text>`});
+  $(id).innerHTML=(path?`<path d="${path}" fill="none" stroke="var(--ac)" stroke-width="2"/>`:"")+s;
+}
+function draw(){
+  const [a,b]=$("size").value.split(",").map(Number), q=$("q").value.trim();
+  const base=D.filter(r=>(S.area==="전체"||r.r===S.area)&&r.m2>=a&&r.m2<b&&r.apt.includes(q));
+  const rows=base.filter(r=>r.t===S.type);
+  const by=MS.map(m=>rows.filter(r=>r.date.startsWith(m)));
+  chart("price",by.map(g=>med(g.map(r=>r.price))),190,false,v=>(v/10000).toFixed(2));
+  chart("count",by.map(g=>g.length),150,true,v=>v);
+  const recent=by.slice(-4,-1).flat(), prev=by.slice(-7,-4).flat();
+  const p=med(recent.map(r=>r.price)), o=med(prev.map(r=>r.price));
+  const ch=p&&o?((p-o)/o*100).toFixed(1):null;
+  const sale=med(base.filter(r=>r.t==="매매"&&r.date>=MS.at(-4)).map(r=>r.price));
+  const js=med(base.filter(r=>r.t==="전세"&&r.date>=MS.at(-4)).map(r=>r.price));
+  const k=[[`${S.type}${S.type==="월세"?" 보증금":""} 중위가 (직전 3개월)`,eok(p),ch==null?"":`그 전 3개월 대비 ${ch>0?"+":""}${ch}%`],
+    ["거래량 (직전 3개월)",recent.length+"건",`그 전 3개월 ${prev.length}건`],
+    ["전세가율 (참고)",sale&&js?Math.round(js/sale*100)+"%":"-","최근 중위 전세 ÷ 중위 매매"]];
+  $("kpi").innerHTML=k.map(([t,v,s])=>`<div class="card"><span class="mut">${t}</span><b>${v}</b><small>${s}</small></div>`).join("");
+  $("list").innerHTML=`<table><tr><th>계약일</th><th>단지</th><th>전용㎡·층</th><th>${S.type==="월세"?"보증금 / 월세":"금액"}</th></tr>`+
+    rows.slice(0,50).map(r=>`<tr><td>${r.date.slice(2)}</td><td>${esc(r.apt)} <br><small>${esc(r.dong)}</small></td><td>${Math.round(r.m2)}·${esc(r.floor)}층</td><td><b>${eok(r.price)}</b>${r.rent?" / "+r.rent+"만":""}</td></tr>`).join("")+"</table>";
+}
+function demo(){
+  const out=[],now=new Date();
+  for(let i=0;i<900;i++){
+    const d=new Date(now.getFullYear(),now.getMonth()-i%13,1+i%20), t=["매매","전세","월세"][Math.floor(i/13)%3], r=["동탄1","동탄2","병점"][Math.floor(i/39)%3];
+    out.push({r,dong:"예시동",apt:"예시아파트 "+"ABCDE"[i%5],m2:[59,84,101][Math.floor(i/117)%3],floor:1+i%25,t,
+      date:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,
+      price:t==="매매"?50000+(i*37)%9000:t==="전세"?30000+(i*29)%6000:5000,rent:t==="월세"?100+i%40:0})}
+  return out.sort((a,b)=>b.date.localeCompare(a.date));
+}
+function start(data){
+  D=data.rows; const [y,m]=data.updated.split("-").map(Number);
+  MS=[...Array(13)].map((_,i)=>{const d=new Date(y,m-13+i,1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`});
+  buttons("area","area",["전체","동탄1","동탄2","병점"]);buttons("type","type",["매매","전세","월세"]);
+  $("size").onchange=$("q").oninput=draw;draw();
+}
+fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()})
+ .then(d=>{$("updated").textContent="마지막 갱신 "+d.updated;start(d)})
+ .catch(()=>{$("demo").style.display="block";const n=new Date();start({updated:`${n.getFullYear()}-${n.getMonth()+1}`,rows:demo()})});
+</script></body></html>
