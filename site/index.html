@@ -90,7 +90,7 @@ details.links summary small{font-weight:500;font-size:12px}
 
 /* 권역 탭 */
 #area{position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:nowrap;background:var(--bg);padding:8px 0;margin:2px 0}
-#area button{flex:1;min-width:0;border-radius:999px;padding:8px 4px;font-size:14px;font-weight:600;white-space:nowrap;min-height:44px}
+#area button{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:8px 4px;font-size:14px;font-weight:600;white-space:nowrap;min-height:44px}
 #area button[aria-pressed="true"]{box-shadow:0 4px 12px color-mix(in srgb,var(--ac) 32%,transparent)}
 
 /* 타입별 최고가 */
@@ -170,6 +170,56 @@ td .rent{font-size:11.5px;color:var(--mut);font-weight:500}
 .morebtn{width:100%;margin-top:10px;min-height:44px;font-weight:700;color:var(--ac);background:var(--chip);border-color:transparent}
 .morebtn[hidden]{display:none}
 
+/* v4: 어제 대비 변동 배너 */
+.diff{border-color:color-mix(in srgb,var(--ac) 32%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 6%,var(--card)),var(--card) 72%)}
+.diff .cardhead{margin-bottom:4px}
+.diffmain{font-size:15px;font-weight:600;line-height:1.55;letter-spacing:-.2px}
+.diffmain b{font-variant-numeric:tabular-nums;font-weight:800}
+.diffmain b.up{color:var(--up)}
+.diffmain b.down{color:var(--down)}
+.diffmain b.ac{color:var(--ac)}
+.diffmain .none{color:var(--mut)}
+.diffmain small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--mut)}
+.diffchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.diffchips:empty{display:none}
+.dchip{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:4px 12px;font-size:12px;font-weight:700;line-height:1.3;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);white-space:normal;text-align:left}
+.dchip span{font-weight:800}
+.dchip.k-up{border-color:color-mix(in srgb,var(--up) 42%,var(--line));color:color-mix(in srgb,var(--up) 86%,#000);background:color-mix(in srgb,var(--up) 8%,var(--card))}
+.dchip.k-down{border-color:color-mix(in srgb,var(--down) 42%,var(--line));color:color-mix(in srgb,var(--down) 86%,#000);background:color-mix(in srgb,var(--down) 8%,var(--card))}
+.dchip.k-new{border-color:color-mix(in srgb,var(--ac) 42%,var(--line));color:color-mix(in srgb,var(--ac) 86%,#000);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+
+/* v4: 타입별 최고가 변경 배지 */
+.cchg{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.25;border-radius:8px;padding:2px 4px;max-width:100%;font-variant-numeric:tabular-nums}
+.cchg .chgtag{font-size:9.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.cchg b{font-size:10.5px;font-weight:800;white-space:nowrap}
+.cchg.k-up{color:color-mix(in srgb,var(--up) 86%,#000);background:color-mix(in srgb,var(--up) 8%,transparent)}
+.cchg.k-down{color:color-mix(in srgb,var(--down) 86%,#000);background:color-mix(in srgb,var(--down) 8%,transparent)}
+.cchg.k-new{color:color-mix(in srgb,var(--ac) 86%,#000);background:color-mix(in srgb,var(--ac) 8%,transparent)}
+.dprev{margin-top:6px;font-size:12px;font-weight:600;line-height:1.5;color:var(--mut)}
+.dprev .up{color:var(--up);font-weight:800}
+.dprev .down{color:var(--down);font-weight:800}
+.dprev .ac{color:var(--ac);font-weight:800}
+
+/* v4: 다크모드에서는 밝은 강조색 그대로 사용해 대비 확보 */
+@media (prefers-color-scheme:dark){
+  .cchg.k-up,.dchip.k-up{color:var(--up)}
+  .cchg.k-down,.dchip.k-down{color:var(--down)}
+  .cchg.k-new,.dchip.k-new{color:var(--ac)}
+}
+
+/* v4: 지역 탭 오늘 신규 뱃지 */
+#area button .tbadge{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--new);color:#fff;font-size:10.5px;font-weight:800;line-height:1;vertical-align:1px;font-variant-numeric:tabular-nums}
+#area button .tbadge.chgmark{background:var(--ac);color:var(--on-ac)}
+#area button[aria-pressed="true"] .tbadge{box-shadow:0 0 0 1.5px var(--card)}
+#area button[aria-pressed="true"] .tbadge.chgmark{background:var(--card);color:var(--ac)}
+
+/* v4: 최근 거래 NEW 배지·오늘 등록만 보기 */
+td .new{font-size:9.5px;padding:0 5px;line-height:1.45;vertical-align:1px;margin-left:2px}
+tr.isnew td{background:color-mix(in srgb,var(--new) 5%,transparent)}
+#onlyNew{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;font-size:13px;font-weight:700;border-radius:999px}
+#onlyNew .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--new);color:#fff;font-size:11px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#onlyNew[aria-pressed="true"] .cnt{background:var(--on-ac);color:var(--ac)}
+
 footer.foot{margin:20px 2px 0;font-size:12px;line-height:1.6;color:var(--mut)}
 footer.foot a{color:var(--ac);text-decoration:none}
 footer.foot a:hover{text-decoration:underline}
@@ -192,6 +242,8 @@ footer.foot a:hover{text-decoration:underline}
 }
 @media (max-width:480px){
   main{padding:10px 10px 32px}
+  #area button{font-size:13px;padding:8px 2px}
+  .diffmain{font-size:14px}
   .card{padding:14px 12px;border-radius:16px}
   header{padding:18px 16px;border-radius:18px}
   .cols{gap:6px}
@@ -210,6 +262,15 @@ footer.foot a:hover{text-decoration:underline}
   <div id="updated" role="status">불러오는 중…</div>
 </header>
 <div id="demo" role="alert" hidden>지금 보이는 숫자는 화면 확인용 <b>가짜 예시 데이터</b>입니다. 실거래가가 아닙니다.</div>
+
+<section class="card diff" id="diffCard" aria-labelledby="diffTitle">
+  <div class="cardhead">
+    <h2 id="diffTitle">어제 대비 변동</h2>
+    <small class="mut" id="diffRange"></small>
+  </div>
+  <div class="diffmain" id="diffMain" role="status"></div>
+  <div class="diffchips" id="diffChips" aria-label="어제 대비 최고가 변동 항목"></div>
+</section>
 
 <details class="card links" id="subscribe">
   <summary><span>🏛️ 청약·분양 정보</span><small class="mut">공식 사이트 바로가기</small></summary>
@@ -235,7 +296,7 @@ footer.foot a:hover{text-decoration:underline}
 <section class="card" id="topCard" aria-labelledby="topTitle">
   <h2 id="topTitle">타입별 최고가</h2>
   <div id="top"></div>
-  <p class="note">최근 3개월 매매 기준 · 전용면적 구간 <b>59㎡ 이하(~66) · 74㎡(66~80) · 84㎡(80~90) · 99㎡↑(90~)</b>으로 빠진 구간 없이 전체 면적을 집계합니다.</p>
+  <p class="note">최근 3개월 매매 기준 · 전용면적 구간 <b>59㎡ 이하(~66) · 74㎡(66~80) · 84㎡(80~90) · 99㎡↑(90~)</b>으로 빠진 구간 없이 전체 면적을 집계합니다.<span id="topChgNote"></span></p>
 </section>
 
 <section class="card" id="recentCard" aria-labelledby="recentTitle">
@@ -245,7 +306,7 @@ footer.foot a:hover{text-decoration:underline}
   <div class="row"><select id="dongSel" aria-label="동네 선택"></select></div>
   <div id="recent"></div>
   <div class="cardfoot">
-    <small>계약일 최근 30일 거래 중 3건. <span class="new">NEW</span>는 가장 최근 갱신에서 처음 확인된 거래입니다.</small>
+    <small id="recentNote">계약일 최근 30일 거래 중 3건. <span class="new">NEW</span>는 오늘 새로 등록된 거래입니다.</small>
     <button type="button" class="linkbtn" id="recentMore">전체 거래 목록 보기 ↓</button>
   </div>
 </section>
@@ -267,7 +328,8 @@ footer.foot a:hover{text-decoration:underline}
     <option value="86,9999">85㎡ 초과</option>
   </select>
   <select id="lsort" aria-label="거래 목록 정렬">
-    <option value="최신순">최신순</option>
+    <option value="계약일순">계약일순</option>
+    <option value="최신 등록순 (NEW 우선)">최신 등록순 (NEW 우선)</option>
     <option value="금액 높은 순">금액 높은 순</option>
     <option value="금액 낮은 순">금액 낮은 순</option>
     <option value="면적 큰 순">면적 큰 순</option>
@@ -296,6 +358,9 @@ footer.foot a:hover{text-decoration:underline}
     <h2 id="listTitle"></h2>
     <small id="listCount"></small>
   </div>
+  <div class="row" id="listTools">
+    <button type="button" id="onlyNew" aria-pressed="false">오늘 등록만 보기</button>
+  </div>
   <div class="scroll" id="list"></div>
   <button type="button" class="morebtn" id="listMore" hidden></button>
 </section>
@@ -322,7 +387,7 @@ footer.foot a:hover{text-decoration:underline}
   const TYPES = ["매매","전세","월세"];
   const RANKS = ["거래 많은 순","평단가 높은 아파트","평단가 높은 동네"];
   const RSORTS = ["최신순","금액 높은 순"];
-  const LSORTS = ["최신순","금액 높은 순","금액 낮은 순","면적 큰 순"];
+  const LSORTS = ["계약일순","최신 등록순 (NEW 우선)","금액 높은 순","금액 낮은 순","면적 큰 순"];
   const BANDS = [
     {label:"59㎡ 이하", lo:0,  hi:66,       color:"#14a38b", rangeText:"전용 66㎡ 미만"},
     {label:"74㎡",      lo:66, hi:80,       color:"#2f62e8", rangeText:"전용 66~80㎡"},
@@ -335,10 +400,11 @@ footer.foot a:hover{text-decoration:underline}
   const S = {
     area:"동탄2", type:"매매", nt:"매매", open:2, flow:false,
     rank:RANKS[0], rt:"매매", rsort:RSORTS[0], dong:"",
-    lsort:LSORTS[0], listN:PAGE, newsAll:false
+    lsort:LSORTS[0], listN:PAGE, newsAll:false, onlyNew:false
   };
 
-  let D = [], MS = [], UPDATED = "", U = {y:0,m:0,d:0}, LAST_SEEN = "";
+  let D = [], MS = [], UPDATED = "", U = {y:0,m:0,d:0};
+  let TODAY_UPD = "", PREV_DATE = "", PREV_HIGH = null, HAS_PREV = false, CHANGES = [], NEWCNT = {}, NEW_TOTAL = 0;
   const BTN_KEY = {};
 
   /* ---------- utils ---------- */
@@ -365,17 +431,26 @@ footer.foot a:hover{text-decoration:underline}
   const inArea = r => r.r === S.area;
   const mapHref = q => "https://map.naver.com/p/search/" + encodeURIComponent(q);
   const mapUrl = (r, q) => mapHref((r === "산본" ? "군포 " : "화성 ") + q);
+  const fmtDon = n => { n = Math.abs(+n || 0); return n >= 10000 ? `${+(n / 10000).toFixed(2)}억` : `${fmtInt(Math.round(n))}만`; };
+  const isNewRow = r => !!(TODAY_UPD && r.seen === TODAY_UPD);
+  const chgText = c => c.kind === "up" ? `최고가 갱신 ▲ +${fmtDon(c.delta)}` : c.kind === "down" ? `최고가 변경 ▼ -${fmtDon(c.delta)}` : "신규";
 
   /* ---------- buttons ---------- */
-  function makeButtons(id, key, list, onChange){
+  function makeButtons(id, key, list, onChange, badgeFn){
     BTN_KEY[id] = key;
     const el = $(id);
     el.innerHTML = "";
     list.forEach(v => {
       const b = document.createElement("button");
       b.type = "button";
-      b.textContent = v;
       b.dataset.v = v;
+      const bd = badgeFn ? badgeFn(v) : null;
+      if(bd){
+        b.innerHTML = `<span>${esc(v)}</span><span class="tbadge${bd.chg ? " chgmark" : ""}">${esc(bd.text)}</span>`;
+        if(bd.title) b.title = bd.title;
+      } else {
+        b.textContent = v;
+      }
       b.setAttribute("aria-pressed", String(S[key] === v));
       b.addEventListener("click", () => {
         if(S[key] === v) return;
@@ -392,6 +467,34 @@ footer.foot a:hover{text-decoration:underline}
   }
 
   /* ---------- render: 타입별 최고가 ---------- */
+  function highChange(area, label, cur){
+    if(!HAS_PREV || !cur) return null;
+    const p = PREV_HIGH[`${area}|매매|${label}`];
+    if(!p) return {kind:"new", delta:null, prev:null};
+    const d = cur.price - num(p.price);
+    if(d > 0) return {kind:"up", delta:d, prev:p};
+    if(d < 0) return {kind:"down", delta:d, prev:p};
+    return null;
+  }
+  function highChangesAll(){
+    if(!HAS_PREV) return [];
+    const from = shiftMonths(U.y, U.m, U.d, -3);
+    const out = [];
+    for(const area of AREAS){
+      const sales = D.filter(r => r.t === "매매" && r.r === area && r.m2 > 0 && r.date >= from);
+      BANDS.forEach((b, i) => {
+        const cur = sales.filter(r => r.m2 >= b.lo && r.m2 < b.hi).reduce((x, r) => (!x || r.price > x.price) ? r : x, null);
+        const ch = highChange(area, b.label, cur);
+        if(ch) out.push(Object.assign({area, band:b.label, bi:i, cur}, ch));
+      });
+    }
+    return out;
+  }
+  function chgBadge(ch){
+    if(!ch) return "";
+    if(ch.kind === "new") return '<span class="cchg k-new"><b>신규</b></span>';
+    return `<span class="cchg k-${ch.kind}"><span class="chgtag">최고가 ${ch.kind === "up" ? "갱신" : "변경"}</span><b>${ch.kind === "up" ? "▲ +" : "▼ -"}${fmtDon(ch.delta)}</b></span>`;
+  }
   function drawTop(){
     const from = shiftMonths(U.y, U.m, U.d, -3);
     const sales = D.filter(r => r.t === "매매" && inArea(r) && r.m2 > 0);
@@ -405,8 +508,10 @@ footer.foot a:hover{text-decoration:underline}
 
     let h = '<div class="cols" role="group" aria-label="전용면적 구간 선택">' + BANDS.map((b, i) => {
       const x = best[i];
-      return `<button type="button" class="col" style="--c:${b.color}" data-i="${i}" aria-pressed="${!!x && S.open === i}" ${x ? "" : "disabled"} aria-label="${esc(S.area)} ${esc(b.label)} 최고가 ${x ? esc(eok(x.price)) : "거래 없음"}">
+      const ch = highChange(S.area, b.label, x);
+      return `<button type="button" class="col" style="--c:${b.color}" data-i="${i}" aria-pressed="${!!x && S.open === i}" ${x ? "" : "disabled"} aria-label="${esc(S.area)} ${esc(b.label)} 최고가 ${x ? esc(eok(x.price)) : "거래 없음"}${ch ? " · " + esc(chgText(ch)) : ""}">
         <b class="price">${x ? eok(x.price) : "-"}</b>
+        ${chgBadge(ch)}
         <div class="stick" aria-hidden="true"><i style="height:${x ? Math.max(3, x.price / hi * 100).toFixed(1) : 0}%"></i></div>
         <span class="bandlbl" title="${esc(b.rangeText)}">${esc(b.label)}</span>
       </button>`;
@@ -415,12 +520,17 @@ footer.foot a:hover{text-decoration:underline}
     if(cur){
       const b = BANDS[S.open];
       const href = mapUrl(cur.r, `${cur.dong} ${cur.apt}`);
+      const curCh = highChange(S.area, b.label, cur);
+      const prevTxt = !curCh ? "" : curCh.kind === "new"
+        ? `<div class="dprev">직전 기준 이 타입 거래 없음 → <span class="ac">신규</span></div>`
+        : `<div class="dprev">어제 최고가 ${eok(num(curCh.prev.price))}${curCh.prev.apt ? " (" + esc(curCh.prev.apt) + ")" : ""} → <span class="${curCh.kind}">${curCh.kind === "up" ? "최고가 갱신 ▲ +" : "최고가 변경 ▼ -"}${fmtDon(curCh.delta)}</span></div>`;
       h += `<div class="detail" style="--c:${b.color}">
         <div class="dhead">
           <div class="dname"><strong>${esc(cur.apt)}</strong>
             <small>${esc(cur.r)} · ${esc(cur.dong)} · ${cur.m2.toFixed(1)}㎡ · ${esc(cur.floor || "-")}층 · ${esc(cur.date.slice(2))} 계약</small></div>
           <span class="dprice">${eok(cur.price)}</span>
         </div>
+        ${prevTxt}
         <div class="dacts">
           <a class="act" href="${esc(href)}" target="_blank" rel="noopener noreferrer">📍 지도 보기</a>
           <button type="button" class="act" id="flowBtn" aria-expanded="${S.flow}">📈 가격 흐름${S.flow ? " 접기" : ""}</button>
@@ -477,13 +587,14 @@ footer.foot a:hover{text-decoration:underline}
     sel.value = S.dong;
 
     const rows = inAreaRows.filter(r => !S.dong || r.dong === S.dong);
-    const isNew = r => !!(LAST_SEEN && r.seen === LAST_SEEN);
+    const isNew = isNewRow;
     const sorted = [...rows].sort((a,b) => {
       if(S.rsort === "금액 높은 순") return (b.price - a.price) || b.date.localeCompare(a.date) || (b.rent - a.rent);
       return ((isNew(b) ? 1 : 0) - (isNew(a) ? 1 : 0)) || b.date.localeCompare(a.date) || (b.price - a.price);
     }).slice(0, 3);
 
     $("recentTitle").textContent = `${S.area} 동네별 최근 실거래 BEST 3`;
+    $("recentNote").innerHTML = `계약일 최근 30일 거래 중 3건. <span class="new">NEW</span>는 ${TODAY_UPD ? (TODAY_UPD === TODAY ? "오늘" : esc(TODAY_UPD.slice(5))) + " " : ""}국토부 실거래가에 새로 등록(확인)된 거래입니다.`;
     $("recent").innerHTML = sorted.length ? pods(sorted.map(r => ({
       h: Math.max(1, r.price || r.rent || 1),
       value: eok(r.price),
@@ -529,31 +640,35 @@ footer.foot a:hover{text-decoration:underline}
 
   /* ---------- render: 새로 확인된 거래 ---------- */
   function drawNew(){
-    const rows = D.filter(r => LAST_SEEN && r.seen === LAST_SEEN && r.t === S.nt && inArea(r));
-    const day = LAST_SEEN ? (LAST_SEEN === TODAY ? "오늘" : LAST_SEEN.slice(5)) : "";
-    $("newTitle").textContent = !LAST_SEEN
+    const rows = D.filter(r => isNewRow(r) && r.t === S.nt && inArea(r));
+    const day = TODAY_UPD ? (TODAY_UPD === TODAY ? "오늘" : TODAY_UPD.slice(5)) : "";
+    $("newTitle").textContent = !TODAY_UPD
       ? `${S.area} 새로 확인된 거래`
       : `${S.area} ${day} 새로 확인된 ${S.nt} ${rows.length}건`;
-    $("news").innerHTML = !LAST_SEEN
+    $("news").innerHTML = !TODAY_UPD
       ? '<p class="empty">다음 갱신부터 새로 올라온 거래가 여기에 표시됩니다.</p>'
-      : rows.length ? table(S.newsAll ? rows : rows.slice(0, 5), S.nt) : '<p class="empty">이 조건에는 새 거래가 없습니다.</p>';
+      : rows.length ? table(S.newsAll ? rows : rows.slice(0, 5), S.nt, false)
+      : `<p class="empty">${esc(day)} 새로 확인된 ${esc(S.nt)} 거래가 없습니다.${PREV_DATE ? ` 직전 갱신 기준일 ${esc(PREV_DATE)}.` : ""}</p>`;
     const more = $("more");
     more.hidden = rows.length <= 5;
     more.textContent = S.newsAll ? "접기" : `더보기 (+${fmtInt(rows.length - 5)}건)`;
   }
 
   /* ---------- table ---------- */
-  function table(rows, type){
+  function table(rows, type, showNew){
     if(!rows.length) return "";
     const head = type === "월세" ? "보증금 / 월세" : "금액";
     return `<table>
       <thead><tr><th>계약일</th><th>단지</th><th>전용㎡·층</th><th>${head}</th></tr></thead>
-      <tbody>${rows.map(r => `<tr>
+      <tbody>${rows.map(r => {
+        const nt = showNew && isNewRow(r);
+        return `<tr${nt ? ' class="isnew"' : ""}>
         <td>${esc(r.date.slice(2))}</td>
-        <td><b>${esc(r.apt)}</b><br><small>${esc(r.dong)}</small></td>
+        <td><b>${esc(r.apt)}</b>${nt ? ' <span class="new">NEW</span>' : ""}<br><small>${esc(r.dong)}</small></td>
         <td>${r.m2 ? Math.round(r.m2) + "㎡" : "-"} · ${esc(r.floor || "-")}층</td>
         <td><b>${eok(r.price)}</b>${r.rent ? `<br><span class="rent">월 ${fmtInt(r.rent)}만</span>` : ""}</td>
-      </tr>`).join("")}</tbody></table>`;
+      </tr>`;
+      }).join("")}</tbody></table>`;
   }
 
   /* ---------- render: 거래 동향 ---------- */
@@ -566,24 +681,34 @@ footer.foot a:hover{text-decoration:underline}
     const [a, b] = $("size").value.split(",").map(Number);
     const tokens = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const base = D.filter(r => inArea(r) && r.m2 >= a && r.m2 < b && matchQuery(r, tokens));
-    const rows = base.filter(r => r.t === S.type);
-    return {base, rows};
+    const typeRows = base.filter(r => r.t === S.type);
+    const newRows = typeRows.filter(isNewRow);
+    const rows = S.onlyNew ? newRows : typeRows;
+    return {base, rows, newCount: newRows.length};
   }
   function sortListFn(mode){
     if(mode === "금액 높은 순") return (a,b) => (b.price - a.price) || b.date.localeCompare(a.date);
     if(mode === "금액 낮은 순") return (a,b) => (a.price - b.price) || b.date.localeCompare(a.date);
     if(mode === "면적 큰 순") return (a,b) => (b.m2 - a.m2) || (b.price - a.price) || b.date.localeCompare(a.date);
+    if(mode === "최신 등록순 (NEW 우선)") return (a,b) => (b.seen || "").localeCompare(a.seen || "") || b.date.localeCompare(a.date) || (b.price - a.price);
     return (a,b) => b.date.localeCompare(a.date) || (b.price - a.price);
   }
   function drawList(){
-    const {rows} = computeList();
+    const {rows, newCount} = computeList();
     const sorted = [...rows].sort(sortListFn(S.lsort));
     const shown = sorted.slice(0, S.listN);
-    $("list").innerHTML = shown.length ? table(shown, S.type)
-      : '<p class="empty">조건에 맞는 거래가 없습니다. 검색어나 면적 필터를 바꿔 보세요.</p>';
+    const day = TODAY_UPD ? (TODAY_UPD === TODAY ? "오늘" : TODAY_UPD.slice(5)) : "오늘";
+    $("list").innerHTML = shown.length ? table(shown, S.type, true)
+      : S.onlyNew
+        ? `<p class="empty">${esc(day)} 새로 등록된 ${esc(S.type)} 거래가 없습니다. ‘오늘 등록만 보기’를 끄면 전체 거래를 볼 수 있습니다.</p>`
+        : '<p class="empty">조건에 맞는 거래가 없습니다. 검색어나 면적 필터를 바꿔 보세요.</p>';
     $("listCount").textContent = rows.length
-      ? `총 ${fmtInt(rows.length)}건 · ${shown.length < rows.length ? fmtInt(shown.length) + "건 표시" : "전체 표시"} · ${S.lsort}`
-      : "";
+      ? `총 ${fmtInt(rows.length)}건 · ${shown.length < rows.length ? fmtInt(shown.length) + "건 표시" : "전체 표시"} · ${S.lsort}${S.onlyNew ? " · 오늘 등록만" : ""}`
+      : (S.onlyNew ? "총 0건 · 오늘 등록만" : "");
+    const btn = $("onlyNew");
+    btn.setAttribute("aria-pressed", String(!!S.onlyNew));
+    btn.innerHTML = `오늘 등록만 보기 <span class="cnt">${fmtInt(newCount)}</span>`;
+    btn.setAttribute("aria-label", `오늘 등록만 보기 (${fmtInt(newCount)}건)`);
     const more = $("listMore");
     if(rows.length > S.listN){
       more.hidden = false;
@@ -762,6 +887,23 @@ footer.foot a:hover{text-decoration:underline}
     TYPES.forEach(t => { let n = 0; for(const row of out){ if(row.t === t && n < 4){ row.seen = TODAY; n++; } } });
     return out;
   }
+  function bestByBand(rows, area, type, from){
+    const sales = rows.filter(r => r.t === type && r.r === area && r.m2 > 0 && r.date >= from);
+    return BANDS.map(b => sales.filter(r => r.m2 >= b.lo && r.m2 < b.hi).reduce((x, r) => (!x || r.price > x.price) ? r : x, null));
+  }
+  function demoPrev(rows){
+    const d = parseUpdated(TODAY);
+    const from = shiftMonths(d.y, d.m, d.d, -3);
+    const yday = shiftDays(d.y, d.m, d.d, -1);
+    const prevRows = rows.filter(r => r.seen !== TODAY);
+    const out = {};
+    for(const area of AREAS) for(const t of TYPES){
+      bestByBand(prevRows, area, t, from).forEach((x, i) => {
+        if(x) out[`${area}|${t}|${BANDS[i].label}`] = {price: x.price, apt: x.apt};
+      });
+    }
+    return {prev_date: yday, prev_high: out};
+  }
 
   /* ---------- normalize + start ---------- */
   function normalize(data){
@@ -787,6 +929,52 @@ footer.foot a:hover{text-decoration:underline}
     }
     return out;
   }
+  /* ---------- render: 어제 대비 변동 배너 ---------- */
+  function drawDiff(){
+    const n = NEW_TOTAL;
+    const upN = CHANGES.filter(c => c.kind === "up").length;
+    const downN = CHANGES.filter(c => c.kind === "down").length;
+    const newN = CHANGES.filter(c => c.kind === "new").length;
+    $("diffRange").textContent = TODAY_UPD
+      ? (HAS_PREV && PREV_DATE
+        ? `${PREV_DATE === TODAY_UPD ? "같은 날 직전 갱신" : "어제(" + PREV_DATE.slice(5) + ")"} → 오늘(${TODAY_UPD.slice(5)}) 기준`
+        : `${TODAY_UPD.slice(2)} 갱신 기준`)
+      : "";
+    let html;
+    if(!TODAY_UPD){
+      html = '<span class="none">갱신 정보가 없어 변동을 표시할 수 없습니다.</span>';
+    } else if(!HAS_PREV){
+      html = (n > 0
+        ? `오늘 새 실거래 <b class="ac">${fmtInt(n)}건</b>`
+        : `<span class="none">오늘 새로 확인된 거래 없음 · 직전 갱신 기준일 ${esc(PREV_DATE || TODAY_UPD)}</span>`)
+        + `<small>직전 기준 최고가 정보가 없어 최고가 변동 표시는 다음 갱신부터 나옵니다.</small>`;
+    } else if(n === 0 && CHANGES.length === 0){
+      html = `<span class="none">오늘 새로 확인된 거래 없음 · 직전 갱신 기준일 ${esc(PREV_DATE || TODAY_UPD)}</span><small>어제 최고가와 비교해 달라진 타입이 없습니다.</small>`;
+    } else {
+      const extras = [];
+      if(downN) extras.push(`최고가 변경 <b class="down">${fmtInt(downN)}건</b>`);
+      if(newN) extras.push(`신규 타입 <b class="ac">${fmtInt(newN)}건</b>`);
+      html = `오늘 새 실거래 <b class="ac">${fmtInt(n)}건</b> · 최고가 갱신 <b class="up">${fmtInt(upN)}건</b>`
+        + (extras.length ? ` · ${extras.join(" · ")}` : "")
+        + (n === 0 ? `<small>오늘 새로 등록된 거래는 없지만 최고가가 달라진 타입이 있습니다.</small>` : "");
+    }
+    $("diffMain").innerHTML = html;
+    $("diffChips").innerHTML = CHANGES.map(c => `<button type="button" class="dchip k-${c.kind}" data-area="${esc(c.area)}" data-bi="${c.bi}"><span>${esc(c.area)} ${esc(c.band)}</span> ${esc(chgText(c))}</button>`).join("");
+    $("diffChips").querySelectorAll("button[data-area]").forEach(el => {
+      el.addEventListener("click", () => {
+        const a = el.dataset.area;
+        if(S.area !== a){
+          S.area = a; syncButtons("area"); S.dong = ""; S.type = S.rt; syncButtons("type");
+          S.listN = PAGE; S.onlyNew = false; S.flow = false;
+        }
+        S.open = +el.dataset.bi;
+        drawAll();
+        const card = $("topCard");
+        if(card && card.scrollIntoView) card.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+      });
+    });
+  }
+
   function start(data){
     D = normalize(data);
     UPDATED = String((data && data.updated) == null ? "" : data.updated).trim();
@@ -795,15 +983,31 @@ footer.foot a:hover{text-decoration:underline}
       const t = new Date(Date.UTC(U.y, U.m - 1 - 12 + i, 1));
       return `${t.getUTCFullYear()}-${pad2(t.getUTCMonth() + 1)}`;
     });
-    LAST_SEEN = D.reduce((a, r) => r.seen && r.seen > a ? r.seen : a, "");
-    S.dong = ""; S.open = 2; S.flow = false; S.listN = PAGE; S.newsAll = false;
+    TODAY_UPD = normDate(UPDATED);
+    PREV_DATE = normDate(data && data.prev_date);
+    PREV_HIGH = (data && data.prev_high && typeof data.prev_high === "object" && !Array.isArray(data.prev_high)) ? data.prev_high : null;
+    HAS_PREV = !!(PREV_HIGH && Object.keys(PREV_HIGH).some(k => String(k).split("|")[1] === "매매"));
+    NEW_TOTAL = D.filter(isNewRow).length;
+    NEWCNT = {};
+    AREAS.forEach(a => { NEWCNT[a] = D.filter(r => isNewRow(r) && r.r === a).length; });
+    CHANGES = highChangesAll();
+    S.dong = ""; S.open = 2; S.flow = false; S.listN = PAGE; S.newsAll = false; S.onlyNew = false;
+    $("topChgNote").textContent = HAS_PREV && PREV_DATE
+      ? ` 배지(최고가 갱신·변경·신규)는 ${PREV_DATE === TODAY_UPD ? "같은 날 직전 갱신" : "어제(" + PREV_DATE + ")"} 데이터와 비교한 결과입니다.`
+      : "";
     buildControls();
     drawAll();
   }
-  function drawAll(){ drawTop(); drawRecent(); drawRank(); drawNew(); draw(); }
+  function drawAll(){ drawDiff(); drawTop(); drawRecent(); drawRank(); drawNew(); draw(); }
 
   function buildControls(){
-    makeButtons("area", "area", AREAS, () => { S.dong = ""; S.open = 2; S.flow = false; S.listN = PAGE; drawAll(); });
+    makeButtons("area", "area", AREAS, () => { S.dong = ""; S.open = 2; S.flow = false; S.listN = PAGE; S.onlyNew = false; drawAll(); },
+      v => {
+        const n = NEWCNT[v] || 0;
+        if(n > 0) return {text: fmtInt(n), chg: false, title: `오늘 새로 확인된 거래 ${fmtInt(n)}건`};
+        const c = CHANGES.filter(x => x.area === v).length;
+        return c > 0 ? {text: "▲", chg: true, title: `어제 대비 최고가 변동 ${c}건`} : null;
+      });
     makeButtons("type", "type", TYPES, () => { S.listN = PAGE; draw(); });
     makeButtons("ntype", "nt", TYPES, () => { S.newsAll = false; drawNew(); });
     makeButtons("rank", "rank", RANKS, drawRank);
@@ -822,11 +1026,13 @@ footer.foot a:hover{text-decoration:underline}
       S.type = S.rt; syncButtons("type");
       $("q").value = S.dong;
       S.listN = PAGE;
+      S.onlyNew = false;
       draw();
       const el = $("listCard");
       if(el && el.scrollIntoView) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
     };
     $("listMore").onclick = () => { S.listN += PAGE; drawList(); };
+    $("onlyNew").onclick = () => { S.onlyNew = !S.onlyNew; S.listN = PAGE; drawList(); };
     $("more").onclick = () => { S.newsAll = !S.newsAll; drawNew(); };
   }
 
@@ -860,7 +1066,9 @@ footer.foot a:hover{text-decoration:underline}
     .catch(() => {
       $("demo").hidden = false;
       $("updated").textContent = "예시 데이터 (data.json 없음)";
-      start({updated: TODAY, rows: demo()});
+      const demoRows = demo();
+      const dp = demoPrev(demoRows);
+      start({updated: TODAY, prev_date: dp.prev_date, prev_high: dp.prev_high, new_today_count: demoRows.filter(r => r.seen === TODAY).length, rows: demoRows});
     });
   onScroll();
 })();
