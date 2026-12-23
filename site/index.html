@@ -1,18 +1,125 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1b3a8f">
 <title>우리동네 정보</title>
 <style>
-:root{--bg:#f2f4f8;--card:#fff;--fg:#1b2330;--mut:#697386;--line:#e8ebf2}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#1a1f29;--fg:#e8ebf0;--mut:#98a2b3;--line:#2a313e}}
+:root{
+  --bg:#f2f4f8;--card:#fff;--fg:#1b2330;--mut:#697386;--line:#e8ebf2;
+  --accent:#2f6ae8;--accent-ink:#2459d8;--accent2:#21a2c4;
+  --tile:#f6f8fb;--tile-line:#e9edf5;
+  --tile-today:#eef4ff;--tile-today-line:#d6e4ff;
+  --lab:#5c687c;
+  --sk1:#e9edf5;--sk2:#f7f9fd;
+  --tip-bg:#1b2330;--tip-fg:#fff;
+  --shadow:0 2px 12px rgba(20,35,80,.06);
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0f1218;--card:#1a1f29;--fg:#e8ebf0;--mut:#98a2b3;--line:#2a313e;
+  --accent:#7aa7ff;--accent-ink:#7aa7ff;--accent2:#4cc3e0;
+  --tile:#151b26;--tile-line:#242c3a;
+  --tile-today:#16223a;--tile-today-line:#263c66;
+  --lab:#a7b1c2;
+  --sk1:#232a37;--sk2:#2e3848;
+  --tip-bg:#e8ebf0;--tip-fg:#10141b;
+  --shadow:0 2px 12px rgba(0,0,0,.25);
+}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 main{max-width:720px;margin:auto;padding:16px}
-header{background:linear-gradient(135deg,#1b3a8f,#2f6ae8 60%,#21a2c4);color:#fff;border-radius:18px;padding:28px 20px}h1{margin:0;font-size:24px}header small{color:#dbe6ff}
+header{background:linear-gradient(135deg,#1b3a8f,#2f6ae8 60%,#21a2c4);color:#fff;border-radius:18px;padding:28px 20px}h1{margin:0;font-size:24px}header small{color:#eef4ff}
 #menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
 #menu a{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 16px;color:inherit;text-decoration:none;box-shadow:0 2px 12px rgba(20,35,80,.06)}
 #menu i{display:block;font-style:normal;font-size:34px}#menu b{display:block;font-size:17px;margin-top:8px}#menu span{color:var(--mut);font-size:13px}
+
+/* ── 방문자 현황 ── */
+[hidden]{display:none!important}
+#stats{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 13px;box-shadow:var(--shadow)}
+.st-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.st-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;white-space:nowrap}
+.st-head h2::before{content:"";width:6px;height:17px;border-radius:3px;background:linear-gradient(180deg,#2f6ae8,#21a2c4);margin-right:8px;flex:0 0 auto}
+.st-seg{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:var(--tile);border:1px solid var(--tile-line);flex:0 0 auto}
+.st-seg button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--lab);font:600 13px/1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;min-height:40px;min-width:52px;padding:0 14px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.st-seg button[aria-pressed="true"]{background:var(--card);color:var(--accent-ink);box-shadow:0 1px 4px rgba(20,35,80,.16)}
+.st-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-color-scheme:dark){.st-seg button[aria-pressed="true"]{background:#273247;box-shadow:none}}
+
+.st-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kpi{border:1px solid var(--tile-line);background:var(--tile);border-radius:14px;padding:11px 14px 10px;min-width:0}
+.kpi-today{background:var(--tile-today);border-color:var(--tile-today-line)}
+.kpi-label{font-size:12.5px;font-weight:700;color:var(--lab);letter-spacing:-.01em;display:flex;align-items:center;gap:6px;white-space:nowrap;line-height:1.3}
+.kpi-label::before{content:"";width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.kpi-today .kpi-label::before{background:var(--accent)}
+.kpi-total .kpi-label::before{background:var(--accent2)}
+.kpi-num{margin-top:4px;font-size:clamp(24px,7.4vw,32px);font-weight:800;line-height:1.18;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-today .kpi-num{color:var(--accent-ink)}
+.kpi-num .unit{font-size:13px;font-weight:700;color:var(--lab);margin-left:3px;letter-spacing:0}
+
+.sk{display:inline-block;width:64px;height:26px;border-radius:8px;vertical-align:middle;background:linear-gradient(90deg,var(--sk1) 25%,var(--sk2) 40%,var(--sk1) 60%);background-size:200% 100%;animation:sk 1.3s ease-in-out infinite}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){.sk,.st-shimmer{animation:none!important}}
+
+.st-chart{position:relative;height:196px;margin-top:16px}
+@media(min-width:560px){.st-chart{height:224px}}
+#chartBox{position:absolute;inset:0}
+.st-chart svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.st-chart svg text{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
+.st-grid{stroke:var(--line);stroke-width:1}
+.st-grid.zero{stroke-width:1.2}
+.st-ytxt{font-size:11px;font-weight:600;fill:var(--mut)}
+.st-xtxt{font-size:11px;font-weight:600;fill:var(--mut)}
+.st-xtxt.today{fill:var(--accent-ink);font-weight:800}
+.st-line{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.st-fill{fill:url(#stGrad)}
+.st-g0{stop-color:var(--accent);stop-opacity:.28}
+.st-g1{stop-color:var(--accent);stop-opacity:0}
+.st-pt{fill:var(--card);stroke:var(--accent);stroke-width:2.2}
+.st-pt-last{fill:var(--accent);stroke:var(--card);stroke-width:2.6}
+.st-halo{fill:var(--accent);opacity:.16}
+.st-guide{stroke:var(--accent);stroke-opacity:.3;stroke-width:1.2;stroke-dasharray:3 3}
+.st-ring{fill:none;stroke:var(--accent);stroke-opacity:.35;stroke-width:5}
+.st-skel{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:6 6;stroke-linecap:round}
+.st-hit{fill:transparent;cursor:pointer}
+.st-shimmer{position:absolute;left:36px;right:14px;top:16px;bottom:24px;border-radius:12px;background:linear-gradient(90deg,transparent 25%,var(--sk2) 45%,transparent 65%);background-size:200% 100%;opacity:.7;animation:sk 1.4s ease-in-out infinite;pointer-events:none}
+.st-note{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);max-width:252px;width:max-content;padding:10px 14px;border-radius:14px;background:var(--card);border:1px dashed var(--line);color:var(--mut);font-size:13px;font-weight:600;line-height:1.55;text-align:center;box-shadow:0 4px 14px rgba(20,35,80,.06);pointer-events:none;z-index:1}
+.st-tip{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:var(--tip-bg);color:var(--tip-fg);font-size:12px;font-weight:700;line-height:1.2;padding:8px 10px;border-radius:10px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(10,20,40,.22);z-index:3;font-variant-numeric:tabular-nums}
+.st-tip::after{content:"";position:absolute;left:50%;bottom:-4px;width:9px;height:9px;background:var(--tip-bg);transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.st-tip.below{transform:translate(-50%,0)}
+.st-tip.below::after{bottom:auto;top:-4px}
+.st-foot{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--mut);font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.45}
+.st-foot span:last-child{white-space:nowrap}
 </style></head><body><main>
 <header><h1>우리동네 정보</h1><small>보고 싶은 메뉴를 골라주세요</small></header>
 <nav id="menu"></nav>
+
+<section id="stats" aria-labelledby="statsTitle" aria-busy="true">
+  <div class="st-head">
+    <h2 id="statsTitle">방문자 현황</h2>
+    <div class="st-seg" role="group" aria-label="그래프 기간">
+      <button type="button" id="btn7" aria-pressed="true">7일</button>
+      <button type="button" id="btn14" aria-pressed="false">14일</button>
+    </div>
+  </div>
+  <div class="st-kpis">
+    <div class="kpi kpi-today">
+      <div class="kpi-label">오늘 방문자</div>
+      <div class="kpi-num" id="kpiToday"><span class="sk" aria-hidden="true"></span></div>
+    </div>
+    <div class="kpi kpi-total">
+      <div class="kpi-label">전체 방문자</div>
+      <div class="kpi-num" id="kpiTotal"><span class="sk" aria-hidden="true"></span></div>
+    </div>
+  </div>
+  <div class="st-chart" id="chartWrap">
+    <div id="chartBox"></div>
+    <div class="st-shimmer" id="chartShimmer" aria-hidden="true"></div>
+    <div class="st-note" id="chartNote" role="status" aria-live="polite" hidden></div>
+    <div class="st-tip" id="tooltip" role="status" hidden></div>
+  </div>
+  <div class="st-foot">
+    <span>집계: GoatCounter · 최대 몇 시간 간격 반영</span>
+    <span id="todayLabel"></span>
+  </div>
+</section>
 </main><script>
 // 메뉴를 늘릴 때는 아래에 한 줄만 추가하세요: [아이콘, 제목, 설명, 파일이름]
 const MENU=[
@@ -20,4 +127,269 @@ const MENU=[
   ["📅","아파트 청약일정","접수 임박 공고와 분양 예정","cheongyak.html"],
 ];
 document.getElementById("menu").innerHTML=MENU.map(([i,t,d,u])=>`<a href="${u}"><i aria-hidden="true">${i}</i><b>${t}</b><span>${d}</span></a>`).join("");
-</script></body></html>
+
+/* 방문자 현황: GoatCounter 공개 JSON(counter/TOTAL.json) 기반, KST 날짜 기준 */
+(function(){
+  "use strict";
+  var GC="https://trueworld.goatcounter.com/counter/TOTAL.json";
+  var WD=["일","월","화","수","목","금","토"];
+  var KST=9*3600*1000;
+  function $(id){return document.getElementById(id);}
+  var stats=$("stats"), box=$("chartBox"), tip=$("tooltip"), note=$("chartNote"), shimmer=$("chartShimmer");
+  var kToday=$("kpiToday"), kTotal=$("kpiTotal"), btn7=$("btn7"), btn14=$("btn14");
+  var S={days:7,total:null,loaded:false,req:0,list:null,loading:false};
+  var cache=new Map();      // 'YYYY-MM-DD' (KST) -> 방문자 수(고유 방문)
+  var pinned=null, geo=null, raf=0;
+
+  function kstNow(){return new Date(Date.now()+KST);}
+  function dateList(n){
+    var d=kstNow();
+    var base=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());
+    var out=[];
+    for(var i=n-1;i>=0;i--){
+      var t=new Date(base-i*86400000);
+      out.push({key:t.toISOString().slice(0,10),y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),wd:t.getUTCDay()});
+    }
+    return out;
+  }
+  function longDate(d){return d.m+"월 "+d.d+"일("+WD[d.wd]+")";}
+  function shortDate(d){return d.m+"/"+d.d;}
+  function fmt(n){return Number(n).toLocaleString("ko-KR");}
+  function num(v){return parseInt(String(v==null?"":v).replace(/[^0-9]/g,""),10)||0;}
+  function dayUrl(k){return GC+"?start="+k+"&end="+k;}
+  function getCount(url){
+    return fetch(url,{mode:"cors",cache:"default"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
+    }).then(function(j){
+      var v=(j&&j.count_unique!=null)?j.count_unique:(j&&j.count);
+      return num(v);
+    });
+  }
+
+  $("todayLabel").textContent=longDate(dateList(1)[0]);
+
+  function niceStep(x){
+    if(!(x>0)) return 1;
+    var p=Math.pow(10,Math.floor(Math.log10(x)));
+    var n=x/p;
+    var k=n<=1?1:n<=2?2:n<=5?5:10;
+    return k*p;
+  }
+  function smooth(pts){
+    if(!pts.length) return "";
+    var d="M"+pts[0].x.toFixed(1)+","+pts[0].y.toFixed(1);
+    for(var i=0;i<pts.length-1;i++){
+      var a=pts[i], b=pts[i+1], dx=(b.x-a.x)/3;
+      d+=" C"+(a.x+dx).toFixed(1)+","+a.y.toFixed(1)+" "+(b.x-dx).toFixed(1)+","+b.y.toFixed(1)+" "+b.x.toFixed(1)+","+b.y.toFixed(1);
+    }
+    return d;
+  }
+
+  function hideTip(){
+    tip.hidden=true;
+    var g=$("stGuide"), r=$("stRing");
+    if(g) g.setAttribute("visibility","hidden");
+    if(r) r.setAttribute("visibility","hidden");
+  }
+  function showTip(i){
+    if(!geo||i==null||!geo.pts[i]) return;
+    var p=geo.pts[i], d=S.list[i];
+    tip.textContent=longDate(d)+" · "+fmt(p.v)+"명";
+    tip.hidden=false;
+    var g=$("stGuide"), r=$("stRing");
+    if(g){g.setAttribute("x1",p.x.toFixed(1));g.setAttribute("x2",p.x.toFixed(1));g.setAttribute("visibility","visible");}
+    if(r){r.setAttribute("cx",p.x.toFixed(1));r.setAttribute("cy",p.y.toFixed(1));r.setAttribute("visibility","visible");}
+    var tw=tip.offsetWidth, th=tip.offsetHeight;
+    var tx=Math.max(tw/2+4, Math.min(geo.W-tw/2-4, p.x));
+    var below=false, ty=p.y-12;
+    if(ty-th<2){below=true; ty=p.y+14;}
+    tip.classList.toggle("below",below);
+    tip.style.left=tx.toFixed(1)+"px";
+    tip.style.top=ty.toFixed(1)+"px";
+  }
+  function idxFromEvent(e){
+    var r=box.getBoundingClientRect();
+    var x=e.clientX-r.left;
+    var t=Math.max(0,Math.min(1,(x-geo.L)/geo.pw));
+    return Math.round(t*(geo.len-1));
+  }
+
+  function drawSkeleton(){
+    var W=Math.round(box.clientWidth), H=Math.round(box.clientHeight);
+    if(W<40||H<40) return;
+    var d="M36,"+(H-40)+" C"+(W*0.35).toFixed(0)+","+(H-44)+" "+(W*0.6).toFixed(0)+","+(H*0.62).toFixed(0)+" "+(W-16)+","+(H*0.42).toFixed(0);
+    box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true"><path class="st-skel" d="'+d+'"/></svg>';
+    geo=null;
+  }
+
+  function drawChart(){
+    if(!S.list) return;
+    var list=S.list, N=list.length;
+    var W=Math.round(box.clientWidth), H=Math.round(box.clientHeight);
+    if(W<40||H<40) return;
+    var vals=list.map(function(d){return cache.has(d.key)?cache.get(d.key):0;});
+    var maxV=Math.max.apply(null,vals), minV=Math.min.apply(null,vals);
+    var L=34, R=16, T=16, B=24;
+    var pw=W-L-R, ph=H-T-B;
+    var step, top;
+    if(maxV<=0){step=1;top=4;}
+    else{step=niceStep(maxV/4);top=Math.ceil(maxV/step)*step;}
+    var X=function(i){return N===1?L+pw/2:L+pw*i/(N-1);};
+    var Y=function(v){return T+ph*(1-v/top);};
+    var pts=vals.map(function(v,i){return {x:X(i),y:Y(v),v:v,i:i};});
+
+    var approx=30;
+    var maxLabels=Math.max(2,Math.floor(pw/(approx+12))+1);
+    var lstep=Math.max(1,Math.ceil((N-1)/(maxLabels-1)));
+    var showLabel=function(i){return ((N-1-i)%lstep)===0;};
+
+    var s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="최근 '+N+'일 방문자 추이 그래프 · 최고 '+fmt(maxV)+'명, 최저 '+fmt(minV)+'명">';
+    s+='<defs><linearGradient id="stGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-g0"/><stop offset="1" class="st-g1"/></linearGradient></defs>';
+    for(var v=0; v<=top+1e-9; v+=step){
+      var gy=Y(v);
+      s+='<line class="st-grid'+(v===0?" zero":"")+'" x1="'+L+'" y1="'+gy.toFixed(1)+'" x2="'+(W-R)+'" y2="'+gy.toFixed(1)+'"/>';
+      s+='<text class="st-ytxt" x="'+(L-7)+'" y="'+gy.toFixed(1)+'" text-anchor="end" dominant-baseline="middle">'+fmt(v)+'</text>';
+    }
+    var line=smooth(pts), baseY=Y(0);
+    s+='<path class="st-fill" d="'+line+' L'+pts[N-1].x.toFixed(1)+','+baseY.toFixed(1)+' L'+pts[0].x.toFixed(1)+','+baseY.toFixed(1)+' Z"/>';
+    s+='<path class="st-line" d="'+line+'"/>';
+    s+='<line id="stGuide" class="st-guide" x1="0" y1="'+T+'" x2="0" y2="'+baseY.toFixed(1)+'" visibility="hidden"/>';
+    s+='<circle id="stRing" class="st-ring" r="7" cx="0" cy="0" visibility="hidden"/>';
+    for(var i=0;i<N;i++){
+      var p=pts[i];
+      if(i===N-1){
+        s+='<circle class="st-halo" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="10"/>';
+        s+='<circle class="st-pt-last" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="5"/>';
+      }else{
+        s+='<circle class="st-pt" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3.2"/>';
+      }
+    }
+    for(var k=0;k<N;k++){
+      if(!showLabel(k)) continue;
+      var isLast=k===N-1;
+      var txt=isLast?"오늘":shortDate(list[k]);
+      s+='<text class="st-xtxt'+(isLast?" today":"")+'" data-i="'+k+'" x="'+pts[k].x.toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+txt+'</text>';
+    }
+    s+='<rect class="st-hit" x="0" y="0" width="'+W+'" height="'+H+'"/>';
+    s+='</svg>';
+    box.innerHTML=s;
+    geo={W:W,H:H,L:L,R:R,T:T,B:B,pw:pw,ph:ph,len:N,pts:pts,baseY:baseY};
+  }
+
+  function scheduleDraw(){
+    if(raf) return;
+    raf=requestAnimationFrame(function(){
+      raf=0;
+      if(S.list&&!S.loading) drawChart();
+    });
+  }
+
+  function setLoading(on){
+    S.loading=on;
+    stats.setAttribute("aria-busy",on?"true":"false");
+    if(on){
+      if(!S.loaded){
+        kToday.innerHTML='<span class="sk" aria-hidden="true"></span>';
+        kTotal.innerHTML='<span class="sk" aria-hidden="true"></span>';
+      }
+      pinned=null; hideTip(); note.hidden=true; shimmer.hidden=false;
+      drawSkeleton();
+    }else{
+      shimmer.hidden=true;
+    }
+  }
+
+  async function ensure(list){
+    var jobs=[];
+    for(var i=0;i<list.length;i++){
+      (function(key){
+        if(cache.has(key)) return;
+        jobs.push(getCount(dayUrl(key)).then(function(v){cache.set(key,v);return v;}));
+      })(list[i].key);
+    }
+    if(S.total===null){
+      jobs.push(getCount(GC).then(function(v){S.total=v;return v;}));
+    }
+    if(!jobs.length) return;
+    // 실패한 요청은 조용히 버린다(성공 값만 캐시에 남음)
+    await Promise.allSettled(jobs);
+  }
+
+  async function refresh(){
+    var my=++S.req;
+    var list=dateList(S.days);
+    var need=list.some(function(d){return !cache.has(d.key);})||S.total===null;
+    if(need){
+      setLoading(true);
+      await ensure(list);
+      if(my!==S.req) return;
+      setLoading(false);
+    }
+    if(my!==S.req) return;
+    S.list=list; S.loaded=true;
+    render(list);
+  }
+
+  function render(list){
+    var today=dateList(1)[0];
+    var hasToday=cache.has(today.key);
+    kToday.innerHTML=hasToday?(fmt(cache.get(today.key))+'<span class="unit">명</span>'):"-";
+    kTotal.innerHTML=(S.total!==null)?(fmt(S.total)+'<span class="unit">명</span>'):"-";
+    var vals=list.map(function(d){return cache.has(d.key)?cache.get(d.key):0;});
+    var missing=list.filter(function(d){return !cache.has(d.key);}).length;
+    var allFail=missing===list.length;
+    var allZero=vals.every(function(v){return v===0;});
+    note.classList.remove("error");
+    if(allFail){
+      note.classList.add("error");
+      note.textContent="잠시 후 다시 확인해 주세요";
+      note.hidden=false;
+    }else if(allZero&&(S.total===0||S.total===null)&&missing===0){
+      note.innerHTML="집계를 막 시작했어요!<br>방문이 쌓이면 그래프가 올라가요.";
+      note.hidden=false;
+    }else{
+      note.hidden=true;
+    }
+    pinned=null; hideTip();
+    drawChart();
+  }
+
+  function select(n){
+    if(S.days===n&&S.loaded) return;
+    S.days=n;
+    btn7.setAttribute("aria-pressed", n===7?"true":"false");
+    btn14.setAttribute("aria-pressed", n===14?"true":"false");
+    refresh();
+  }
+  btn7.addEventListener("click",function(){select(7);});
+  btn14.addEventListener("click",function(){select(14);});
+
+  box.addEventListener("pointermove",function(e){
+    if(!geo||S.loading||e.pointerType!=="mouse"||pinned!==null) return;
+    showTip(idxFromEvent(e));
+  });
+  box.addEventListener("pointerleave",function(e){
+    if(!geo||S.loading||e.pointerType!=="mouse"||pinned!==null) return;
+    hideTip();
+  });
+  box.addEventListener("pointerdown",function(e){
+    if(!geo||S.loading) return;
+    var i=idxFromEvent(e);
+    if(pinned===i){pinned=null;hideTip();}
+    else{pinned=i;showTip(i);}
+    if(e.pointerType==="mouse") e.preventDefault();
+  });
+  document.addEventListener("pointerdown",function(e){
+    if(pinned===null) return;
+    if(!box.contains(e.target)){pinned=null;hideTip();}
+  },true);
+
+  if(window.ResizeObserver){ new ResizeObserver(scheduleDraw).observe(box); }
+  else{ window.addEventListener("resize",scheduleDraw); }
+
+  refresh();
+})();
+</script>
+<script data-goatcounter="https://trueworld.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
