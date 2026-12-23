@@ -1,0 +1,35 @@
+name: cheongyak
+on:
+  schedule:
+    - cron: "37 23,2 * * *"   # 오전 8시 37분, 11시 37분(한국시간)
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python cheongyak.py
+        env:
+          SERVICE_KEY: ${{ secrets.SERVICE_KEY }}
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add site/cheongyak.json
+          git diff --cached --quiet || (git commit -m "cheongyak update" && git pull --rebase && git push)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
