@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>동탄·병점·산본 아파트 실거래가</title>
-<meta name="description" content="경기 화성 동탄1·동탄2·병점, 군포 산본 아파트 매매·전세·월세 실거래가를 한눈에. 타입별 최고가, 동네별 최근 실거래 BEST 3, 단지별 거래량·평단가, 월별 중위가격과 거래량 동향을 무료로 확인하세요.">
+<meta name="description" content="경기 화성 동탄1·동탄2·병점, 군포 산본 아파트 매매·전세·월세 실거래가를 한눈에. 타입별 최고가, 오늘 등록된 실거래가·단지별 신고가, 단지별 거래량·평단가, 월별 중위가격과 거래량 동향을 무료로 확인하세요.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#1b3a8f">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="동탄·병점·산본 아파트 실거래가">
-<meta property="og:description" content="화성 동탄1·동탄2·병점, 군포 산본 아파트 매매·전세 실거래가. 타입별 최고가, 최근 실거래 BEST 3, 단지 BEST 3, 월별 중위가·거래량을 한눈에.">
+<meta property="og:description" content="화성 동탄1·동탄2·병점, 군포 산본 아파트 매매·전세 실거래가. 타입별 최고가, 오늘 등록된 실거래가·단지별 신고가, 단지 BEST 3, 월별 중위가·거래량을 한눈에.">
 <meta property="og:site_name" content="동탄·병점·산본 아파트 실거래가">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -59,6 +59,9 @@ header{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:2
   box-shadow:0 10px 28px rgba(27,58,143,.24)}
 header::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:18px 18px;opacity:.45}
 header>*{position:relative;z-index:1}
+.hubrow{display:flex;justify-content:flex-end;margin:-4px -4px 2px 0}
+.hubback{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:-.2px;text-decoration:none;white-space:nowrap;background:#fff;color:#173a8f;border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(10,25,60,.18)}
+.hubback:hover{background:#eaf1ff}
 header h1{font-size:clamp(21px,5.4vw,25px);font-weight:800;letter-spacing:-.7px;line-height:1.25}
 header .hsub{margin-top:6px;font-size:13px;color:#dfe9ff;font-weight:500}
 #updated{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:600;color:#eef4ff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 10px}
@@ -230,6 +233,54 @@ td .rent{font-size:11.5px;color:var(--mut);font-weight:500}
 #area button[aria-pressed="true"] .tbadge{box-shadow:0 0 0 1.5px var(--card)}
 #area button[aria-pressed="true"] .tbadge.chgmark{background:var(--card);color:var(--ac)}
 
+/* v4b: 오늘 등록된 실거래가 + 단지·전용면적(㎡) 타입별 신고가 / 최고가 타이 */
+:root{--nh:#c2410c;--on-nh:#ffffff;--tie:#0f766e;--on-tie:#ffffff}
+@media (prefers-color-scheme:dark){:root{--nh:#ffa94d;--on-nh:#1a1207;--tie:#5eead4;--on-tie:#042f2e}}
+.todaylist{display:flex;flex-direction:column;gap:8px;margin:6px 0 2px}
+.nhcard{position:relative;border:2px solid var(--nh);border-radius:16px;padding:12px 12px 10px;background:linear-gradient(180deg,color-mix(in srgb,var(--nh) 11%,var(--card)),var(--card) 78%);box-shadow:0 6px 18px color-mix(in srgb,var(--nh) 16%,transparent);scroll-margin-top:70px}
+.nhcard:focus{outline:none}
+.nhcard:focus-visible{outline:3px solid color-mix(in srgb,var(--nh) 55%,transparent);outline-offset:2px}
+.tiecard{position:relative;border:2px solid var(--tie);border-radius:16px;padding:12px 12px 10px;background:linear-gradient(180deg,color-mix(in srgb,var(--tie) 8%,var(--card)),var(--card) 78%);box-shadow:0 4px 14px color-mix(in srgb,var(--tie) 12%,transparent);scroll-margin-top:70px}
+.tiecard:focus{outline:none}
+.tiecard:focus-visible{outline:3px solid color-mix(in srgb,var(--tie) 55%,transparent);outline-offset:2px}
+.tietag{display:inline-flex;align-items:center;gap:2px;background:var(--tie);color:var(--on-tie);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;letter-spacing:-.2px;line-height:1.5;white-space:nowrap;box-shadow:0 0 0 2px color-mix(in srgb,var(--tie) 22%,transparent)}
+.tieprev{margin-top:2px;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--mut)}
+.tieprev b{color:color-mix(in srgb,var(--tie) 86%,#000);font-weight:800;font-variant-numeric:tabular-nums}
+.nhtop{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.nhtag{display:inline-flex;align-items:center;gap:2px;background:var(--nh);color:var(--on-nh);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;letter-spacing:-.2px;line-height:1.5;white-space:nowrap;box-shadow:0 0 0 2px color-mix(in srgb,var(--nh) 22%,transparent)}
+.nhband{font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.4;letter-spacing:-.1px}
+.nhprice{display:block;margin-top:4px;font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.2;font-variant-numeric:tabular-nums}
+.nhrent{margin-left:4px;font-size:12px;font-weight:600;color:var(--mut)}
+.nhprev{margin-top:2px;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--mut)}
+.nhprev b{color:var(--fg);font-weight:800;font-variant-numeric:tabular-nums}
+.nhup{color:color-mix(in srgb,var(--nh) 86%,#000);font-weight:800;font-variant-numeric:tabular-nums}
+.nhname{margin-top:3px;font-size:14.5px;font-weight:800;letter-spacing:-.2px;line-height:1.35;overflow-wrap:anywhere}
+.nhmeta{display:block;font-size:11.5px;line-height:1.5;color:var(--mut);font-variant-numeric:tabular-nums}
+.nhtacts{display:flex;gap:6px;margin-top:8px}
+.nhtacts .act{flex:1;min-width:0;padding:0 8px;font-size:13px}
+.tdeal{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.tdeal .tdmain{flex:1;min-width:0}
+.tdeal .tdtop{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px}
+.tdeal .tdprice{font-size:17px;font-weight:800;letter-spacing:-.3px;line-height:1.25;font-variant-numeric:tabular-nums}
+.tdeal .tdrent{font-size:11.5px;font-weight:600;color:var(--mut)}
+.tdeal .tdname{font-size:13.5px;font-weight:700;letter-spacing:-.2px;line-height:1.35;overflow-wrap:anywhere}
+.tdeal .tdmeta{display:block;font-size:11.5px;line-height:1.45;color:var(--mut);font-variant-numeric:tabular-nums}
+.tdeal .tdmap{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;font-size:12.5px;font-weight:700;text-decoration:none;color:var(--ac);background:var(--chip);border-radius:12px;border:1px solid transparent}
+.tdeal .tdmap:hover{border-color:var(--ac)}
+.nhlink{color:var(--nh);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.dchip.k-newhigh{border-color:color-mix(in srgb,var(--nh) 45%,var(--line));color:color-mix(in srgb,var(--nh) 86%,#000);background:color-mix(in srgb,var(--nh) 8%,var(--card))}
+.dchip.k-tie{border-color:color-mix(in srgb,var(--tie) 45%,var(--line));color:color-mix(in srgb,var(--tie) 86%,#000);background:color-mix(in srgb,var(--tie) 8%,var(--card))}
+.diffmain b.nhnum{color:var(--nh)}
+.diffmain b.tienum{color:var(--tie)}
+td .nhb{display:inline-block;background:var(--nh);color:var(--on-nh);border-radius:999px;font-size:9.5px;font-weight:800;line-height:1.45;padding:0 5px;vertical-align:1px;margin-left:2px;white-space:nowrap}
+td .nhb.tie{background:var(--tie);color:var(--on-tie)}
+@media (prefers-color-scheme:dark){
+  .nhup{color:var(--nh)}
+  .tieprev b{color:var(--tie)}
+  .dchip.k-newhigh{color:var(--nh)}
+  .dchip.k-tie{color:var(--tie)}
+}
+
 /* v4: 최근 거래 NEW 배지·오늘 등록만 보기 */
 td .new{font-size:9.5px;padding:0 5px;line-height:1.45;vertical-align:1px;margin-left:2px}
 tr.isnew td{background:color-mix(in srgb,var(--new) 5%,transparent)}
@@ -277,7 +328,8 @@ footer.foot a:hover{text-decoration:underline}
 <body>
 <main>
 <header>
-  <h1>동탄·병점·산본 아파트 실거래가</h1><a href="index.html" style="display:inline-block;margin:8px 0;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;text-decoration:none">← 홈</a>
+  <div class="hubrow"><a class="hubback" href="index.html" aria-label="우리동네 정보 메인으로 돌아가기">← 우리동네 정보</a></div>
+  <h1>동탄·병점·산본 아파트 실거래가</h1>
   <p class="hsub">동탄1 · 동탄2 · 병점 · 산본 매매·전세·월세 한눈에</p>
   <div id="updated" role="status">불러오는 중…</div>
 </header>
@@ -321,12 +373,13 @@ footer.foot a:hover{text-decoration:underline}
 
 <section class="card" id="recentCard" aria-labelledby="recentTitle">
   <h2 id="recentTitle"></h2>
-  <div class="row" id="rtype" role="group" aria-label="최근 실거래 거래유형"></div>
-  <div class="row" id="rsort" role="group" aria-label="최근 실거래 정렬"></div>
+  <div class="row" id="rtype" role="group" aria-label="오늘 등록된 실거래 거래유형"></div>
+  <div class="row" id="rsort" role="group" aria-label="오늘 등록된 실거래 정렬"></div>
   <div class="row"><select id="dongSel" aria-label="동네 선택"></select></div>
   <div id="recent"></div>
+  <button type="button" class="morebtn" id="recentTodayMore" hidden></button>
   <div class="cardfoot">
-    <small id="recentNote">계약일 최근 30일 거래 중 3건. <span class="new">NEW</span>는 오늘 새로 등록된 거래입니다.</small>
+    <small id="recentNote">오늘 국토부 실거래가에 새로 등록(확인)된 거래를 금액 높은 순으로 보여 줍니다.</small>
     <button type="button" class="linkbtn" id="recentMore">전체 거래 목록 보기 ↓</button>
   </div>
 </section>
@@ -406,7 +459,7 @@ footer.foot a:hover{text-decoration:underline}
   const AREAS = ["동탄1","동탄2","병점","산본"];
   const TYPES = ["매매","전세","월세"];
   const RANKS = ["거래 많은 순","평단가 높은 아파트","평단가 높은 동네"];
-  const RSORTS = ["최신순","금액 높은 순"];
+  const RSORTS = ["금액 높은 순","계약일순"];
   const LSORTS = ["계약일순","최신 등록순 (NEW 우선)","금액 높은 순","금액 낮은 순","면적 큰 순"];
   const BANDS = [
     {label:"59㎡ 이하", lo:0,  hi:66,       color:"#14a38b", rangeText:"전용 66㎡ 미만"},
@@ -421,11 +474,13 @@ footer.foot a:hover{text-decoration:underline}
   const S = {
     area:"동탄2", type:"매매", nt:"매매", open:2, flow:false,
     rank:RANKS[0], rt:"매매", rsort:RSORTS[0], dong:"",
-    lsort:LSORTS[0], listN:PAGE, newsAll:false, onlyNew:false
+    lsort:LSORTS[0], listN:PAGE, newsAll:false, onlyNew:false,
+    todayN:6, todayAll:false, nhFlow:""
   };
 
   let D = [], MS = [], UPDATED = "", U = {y:0,m:0,d:0};
   let TODAY_UPD = "", PREV_DATE = "", PREV_HIGH = null, HAS_PREV = false, CHANGES = [], NEWCNT = {}, NEW_TOTAL = 0;
+  let NEW_HIGHS = new Map(), NH_AREA = {}, NH_SALES_TOTAL = 0, TIE_AREA = {}, TIE_SALES_TOTAL = 0;
   const BTN_KEY = {};
 
   /* ---------- utils ---------- */
@@ -454,6 +509,10 @@ footer.foot a:hover{text-decoration:underline}
   const mapUrl = (r, q) => mapHref((r === "산본" ? "군포 " : "화성 ") + q);
   const fmtDon = n => { n = Math.abs(+n || 0); return n >= 10000 ? `${+(n / 10000).toFixed(2)}억` : `${fmtInt(Math.round(n))}만`; };
   const isNewRow = r => !!(TODAY_UPD && r.seen === TODAY_UPD);
+  const m2Key = m2 => Number(m2).toFixed(2);
+  const hiRank = r => { const h = NEW_HIGHS.get(r); return !h ? 2 : (h.kind === "up" ? 0 : 1); };
+  const nhWord = r => r.t === "매매" ? "신고가" : "최고가";
+  const todayKey = r => [r.r, r.dong, r.apt, r.t, r.m2, r.floor, r.date, r.price, r.rent].join("|");
   const chgText = c => c.kind === "up" ? `최고가 갱신 ▲ +${fmtDon(c.delta)}` : c.kind === "down" ? `최고가 변경 ▼ -${fmtDon(c.delta)}` : "신규";
 
   /* ---------- buttons ---------- */
@@ -608,34 +667,176 @@ footer.foot a:hover{text-decoration:underline}
     </div>`).join("") + '</div>';
   }
 
-  /* ---------- render: 최근 실거래 ---------- */
+  /* ---------- 단지·전용면적(㎡) 타입별 신고가 판정 ---------- */
+  function computeNewHighs(){
+    NEW_HIGHS = new Map();
+    NH_AREA = {}; TIE_AREA = {};
+    NH_SALES_TOTAL = 0; TIE_SALES_TOTAL = 0;
+    if(!TODAY_UPD) return;
+    const keyOf = r => `${r.r}|${r.dong}|${r.apt}|${r.t}|${m2Key(r.m2)}`;
+    const prevMax = new Map();
+    for(const r of D){
+      if(isNewRow(r) || r.m2 < MIN_M2 || !(r.price > 0)) continue;
+      const k = keyOf(r);
+      const cur = prevMax.get(k);
+      if(!cur || r.price > cur.price) prevMax.set(k, {price: r.price, apt: r.apt, date: r.date});
+    }
+    for(const r of D){
+      if(!isNewRow(r) || r.m2 < MIN_M2) continue;
+      const p = prevMax.get(keyOf(r));
+      if(!p) continue;
+      const kind = r.price > p.price ? "up" : (r.price === p.price ? "tie" : null);
+      if(!kind) continue;
+      NEW_HIGHS.set(r, {kind, m2: m2Key(r.m2), prevMax: p.price, prev: p, delta: r.price - p.price});
+      if(r.t === "매매"){
+        if(kind === "up"){ NH_SALES_TOTAL++; NH_AREA[r.r] = (NH_AREA[r.r] || 0) + 1; }
+        else { TIE_SALES_TOTAL++; TIE_AREA[r.r] = (TIE_AREA[r.r] || 0) + 1; }
+      }
+    }
+  }
+
+  /* ---------- render: 오늘 등록된 실거래가 ---------- */
+  function compareToday(a, b){
+    const ha = hiRank(a), hb = hiRank(b);
+    if(ha !== hb) return ha - hb;
+    if(S.rsort === "계약일순") return b.date.localeCompare(a.date) || (b.price - a.price);
+    return (b.price - a.price) || b.date.localeCompare(a.date) || (b.rent - a.rent);
+  }
+  function nhCard(r, info){
+    const word = nhWord(r);
+    const href = mapUrl(r.r, `${r.dong} ${r.apt}`);
+    const k = todayKey(r);
+    const open = S.nhFlow === k;
+    const prevTitle = `직전 최고 ${eok(info.prevMax)} · ${info.prev.date}${info.prev.apt ? " · " + info.prev.apt : ""}${r.t === "월세" ? " (보증금 기준)" : ""}`;
+    return `<article class="nhcard" data-nh="${esc(k)}" tabindex="-1">
+      <div class="nhtop">
+        <span class="nhtag">🔥 ${esc(word)}</span>
+        <span class="nhband">전용 ${esc(info.m2)}㎡ 타입 · ${esc(r.dong)} ${esc(word)}</span>
+      </div>
+      <b class="nhprice">${eok(r.price)}</b>${r.rent ? `<span class="nhrent">· 월 ${fmtInt(r.rent)}만</span>` : ""}
+      <div class="nhprev" title="${esc(prevTitle)}">직전 최고 <b>${eok(info.prevMax)}</b> → <span class="nhup">▲ +${fmtDon(info.delta)}</span></div>
+      <div class="nhname">${esc(r.apt)}</div>
+      <small class="nhmeta">${esc(r.dong)} · ${r.m2.toFixed(2)}㎡ · ${esc(r.floor || "-")}층 · ${esc(r.date.slice(2))}</small>
+      <div class="nhtacts">
+        <a class="act" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(r.apt)} 네이버 지도에서 보기">지도</a>
+        <button type="button" class="act flowbtn" data-nh="${esc(k)}" aria-expanded="${open}" aria-controls="newFlowBox">흐름</button>
+      </div>
+    </article>`;
+  }
+  function tieCard(r, info){
+    const href = mapUrl(r.r, `${r.dong} ${r.apt}`);
+    const k = todayKey(r);
+    const open = S.nhFlow === k;
+    const prevTitle = `이전 최고 ${eok(info.prevMax)} · ${info.prev.date}${info.prev.apt ? " · " + info.prev.apt : ""}${r.t === "월세" ? " (보증금 기준)" : ""}`;
+    return `<article class="tiecard" data-tie="${esc(k)}" tabindex="-1">
+      <div class="nhtop">
+        <span class="tietag">최고가 타이</span>
+        <span class="nhband">전용 ${esc(info.m2)}㎡ 타입 · ${esc(r.dong)} 최고가 타이</span>
+      </div>
+      <b class="nhprice">${eok(r.price)}</b>${r.rent ? `<span class="nhrent">· 월 ${fmtInt(r.rent)}만</span>` : ""}
+      <div class="tieprev" title="${esc(prevTitle)}">이전 최고와 동률 <b>${eok(info.prevMax)}</b></div>
+      <div class="nhname">${esc(r.apt)}</div>
+      <small class="nhmeta">${esc(r.dong)} · ${r.m2.toFixed(2)}㎡ · ${esc(r.floor || "-")}층 · ${esc(r.date.slice(2))}</small>
+      <div class="nhtacts">
+        <a class="act" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(r.apt)} 네이버 지도에서 보기">지도</a>
+        <button type="button" class="act flowbtn" data-nh="${esc(k)}" aria-expanded="${open}" aria-controls="newFlowBox">흐름</button>
+      </div>
+    </article>`;
+  }
+  function todayCard(r){
+    const href = mapUrl(r.r, `${r.dong} ${r.apt}`);
+    return `<article class="tdeal">
+      <div class="tdmain">
+        <div class="tdtop"><b class="tdprice">${eok(r.price)}</b>${r.rent ? `<span class="tdrent">월 ${fmtInt(r.rent)}만</span>` : ""}</div>
+        <div class="tdname">${esc(r.apt)}</div>
+        <small class="tdmeta">${esc(r.dong)} · ${r.m2 ? r.m2.toFixed(2) + "㎡" : "-"} · ${esc(r.floor || "-")}층 · ${esc(r.date.slice(2))}</small>
+      </div>
+      <a class="act tdmap" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(r.apt)} 네이버 지도에서 보기">지도</a>
+    </article>`;
+  }
+  function nhFlowHtml(r, info){
+    const what = r.t === "매매" ? "매매" : r.t === "전세" ? "전세" : "보증금";
+    const cvar = info.kind === "up" ? "var(--nh)" : "var(--tie)";
+    return `<div class="flowbox nhflow" id="newFlowBox" style="--c:${cvar}">
+      <div class="flowhead"><b>📈 ${esc(r.apt)} 전용 ${esc(info.m2)}㎡ 가격 흐름</b><small>월별 ${what} 중위가 (억원)</small></div>
+      <div class="chartwrap">
+        <svg id="newFlow" viewBox="0 0 600 190" role="img" aria-label="${esc(r.apt)} 전용 ${esc(info.m2)}㎡ 가격 흐름 선 그래프" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="tip" id="newFlowTip" hidden></div>
+      </div>
+    </div>`;
+  }
   function drawRecent(){
-    const from = shiftDays(U.y, U.m, U.d, -30);
-    const inAreaRows = D.filter(r => r.t === S.rt && r.date >= from && inArea(r) && r.m2 >= MIN_M2);
-    const dongs = [...new Set(inAreaRows.map(r => r.dong))].sort((a,b) => a.localeCompare(b, "ko"));
+    const isToday = !!TODAY_UPD && TODAY_UPD === TODAY;
+    const dayTxt = TODAY_UPD ? (isToday ? "오늘" : TODAY_UPD.slice(5)) : "오늘";
+    $("recentTitle").textContent = TODAY_UPD && !isToday
+      ? `${S.area} ${TODAY_UPD.slice(5)} 등록된 실거래가`
+      : `${S.area} 오늘 등록된 실거래가`;
+
+    const todayRows = TODAY_UPD ? D.filter(r => isNewRow(r) && inArea(r) && r.t === S.rt && r.m2 >= MIN_M2) : [];
+    const dongs = [...new Set(todayRows.map(r => r.dong))].sort((a,b) => a.localeCompare(b, "ko"));
     if(!dongs.includes(S.dong)) S.dong = "";
     const sel = $("dongSel");
     sel.innerHTML = `<option value="">${esc(S.area)} 모든 동네 (${fmtInt(dongs.length)}개 동)</option>` +
       dongs.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
     sel.value = S.dong;
 
-    const rows = inAreaRows.filter(r => !S.dong || r.dong === S.dong);
-    const isNew = isNewRow;
-    const sorted = [...rows].sort((a,b) => {
-      if(S.rsort === "금액 높은 순") return (b.price - a.price) || b.date.localeCompare(a.date) || (b.rent - a.rent);
-      return ((isNew(b) ? 1 : 0) - (isNew(a) ? 1 : 0)) || b.date.localeCompare(a.date) || (b.price - a.price);
-    }).slice(0, 3);
+    const rows = todayRows.filter(r => !S.dong || r.dong === S.dong);
+    const sorted = [...rows].sort(compareToday);
+    const upCount = sorted.filter(r => hiRank(r) === 0).length;
+    const tieCount = sorted.filter(r => hiRank(r) === 1).length;
+    const showN = S.todayAll ? sorted.length : Math.max(S.todayN, upCount);
+    const shown = sorted.slice(0, showN);
+    if(S.nhFlow && !shown.some(r => todayKey(r) === S.nhFlow)) S.nhFlow = "";
 
-    $("recentTitle").textContent = `${S.area} 동네별 최근 실거래 BEST 3`;
-    $("recentNote").innerHTML = `계약일 최근 30일 거래 중 3건. <span class="new">NEW</span>는 ${TODAY_UPD ? (TODAY_UPD === TODAY ? "오늘" : esc(TODAY_UPD.slice(5))) + " " : ""}국토부 실거래가에 새로 등록(확인)된 거래입니다. 전용 30㎡ 미만 초소형은 제외합니다.`;
-    $("recent").innerHTML = sorted.length ? pods(sorted.map(r => ({
-      h: Math.max(1, r.price || r.rent || 1),
-      value: eok(r.price),
-      name: r.apt,
-      fresh: isNew(r),
-      href: mapUrl(r.r, `${r.dong} ${r.apt}`),
-      sub: `${r.rent ? "월 " + fmtInt(r.rent) + "만<br>" : ""}${esc(r.dong)}<br>${r.m2 ? Math.round(r.m2) + "㎡ · " : ""}${esc(r.floor || "-")}층<br>${esc(r.date.slice(5))}`
-    }))) : '<p class="empty">최근 30일 거래가 없습니다.</p>';
+    let html;
+    if(!TODAY_UPD){
+      html = '<p class="empty">갱신 정보가 없어 오늘 등록된 거래를 표시할 수 없습니다.</p>';
+    } else if(!sorted.length){
+      html = `<p class="empty">${esc(dayTxt)} 새로 등록된 ${esc(S.rt)} 거래가 없습니다.</p>`;
+    } else {
+      html = '<div class="todaylist">' + shown.map(r => {
+        const h = NEW_HIGHS.get(r);
+        if(!h) return todayCard(r);
+        const card = h.kind === "up" ? nhCard(r, h) : tieCard(r, h);
+        return card + (S.nhFlow === todayKey(r) ? nhFlowHtml(r, h) : "");
+      }).join("") + '</div>';
+    }
+    $("recent").innerHTML = html;
+
+    const word = S.rt === "매매" ? "신고가" : "최고가";
+    $("recentNote").innerHTML = TODAY_UPD
+      ? `${esc(dayTxt)} 국토부 실거래가에 새로 등록(확인)된 ${esc(S.rt)} 거래 <b>${fmtInt(sorted.length)}건</b>${upCount ? ` 중 🔥 ${word} <b>${fmtInt(upCount)}건</b>` : ""}${tieCount ? ` · 최고가 타이 <b>${fmtInt(tieCount)}건</b>` : ""}. ${word}와 최고가 타이는 보유 데이터(최근 13개월) 기준 같은 단지·전용면적(㎡) 타입의 이전 최고가와 비교합니다. 🔥 ${word}는 이전 최고가를 넘어선 거래, 최고가 타이는 이전 최고가와 동률인 거래입니다. 전용 30㎡ 미만 초소형은 제외합니다.`
+      : "오늘 국토부 실거래가에 새로 등록(확인)된 거래를 금액 높은 순으로 보여 줍니다.";
+
+    const more = $("recentTodayMore");
+    if(sorted.length > showN){
+      more.hidden = false;
+      more.textContent = `더보기 (+${fmtInt(sorted.length - showN)}건)`;
+    } else if(S.todayAll && sorted.length > S.todayN){
+      more.hidden = false;
+      more.textContent = "접기";
+    } else {
+      more.hidden = true;
+    }
+
+    $("recent").querySelectorAll("button.flowbtn").forEach(el => {
+      el.addEventListener("click", () => {
+        const k = el.dataset.nh;
+        S.nhFlow = (S.nhFlow === k) ? "" : k;
+        drawRecent();
+        const again = [...$("recent").querySelectorAll("button.flowbtn")].find(b => b.dataset.nh === k);
+        if(again && again.focus) again.focus({preventScroll:true});
+      });
+    });
+    if(S.nhFlow){
+      const r = shown.find(x => todayKey(x) === S.nhFlow);
+      if(r){
+        const info = NEW_HIGHS.get(r);
+        const same = D.filter(x => x.t === r.t && x.r === r.r && x.dong === r.dong && x.apt === r.apt && x.m2 >= MIN_M2 && m2Key(x.m2) === info.m2);
+        const vals = MS.map(m => med(same.filter(x => x.date.startsWith(m)).map(x => x.price)));
+        drawChart("newFlow", vals, 190, false, v => (v / 10000).toFixed(2), "억원");
+      }
+    }
   }
 
   /* ---------- render: 단지/동네 BEST 3 ---------- */
@@ -695,9 +896,11 @@ footer.foot a:hover{text-decoration:underline}
       <thead><tr><th>계약일</th><th>단지</th><th>전용㎡·층</th><th>${head}</th></tr></thead>
       <tbody>${rows.map(r => {
         const nt = showNew && isNewRow(r);
-        return `<tr${nt ? ' class="isnew"' : ""}>
+        const hi = NEW_HIGHS.get(r);
+        const up = !!(hi && hi.kind === "up"), tie = !!(hi && hi.kind === "tie");
+        return `<tr${nt ? ' class="isnew"' : ""}${up ? ' data-nh="1"' : ""}${tie ? ' data-tie="1"' : ""}>
         <td>${esc(r.date.slice(2))}</td>
-        <td><b>${esc(r.apt)}</b>${nt ? ' <span class="new">NEW</span>' : ""}<br><small>${esc(r.dong)}</small></td>
+        <td><b>${esc(r.apt)}</b>${nt ? ' <span class="new">NEW</span>' : ""}${up ? ` <span class="nhb">🔥 ${esc(nhWord(r))}</span>` : ""}${tie ? ' <span class="nhb tie">최고가 타이</span>' : ""}<br><small>${esc(r.dong)}</small></td>
         <td>${r.m2 ? Math.round(r.m2) + "㎡" : "-"} · ${esc(r.floor || "-")}층</td>
         <td><b>${eok(r.price)}</b>${r.rent ? `<br><span class="rent">월 ${fmtInt(r.rent)}만</span>` : ""}</td>
       </tr>`;
@@ -963,11 +1166,37 @@ footer.foot a:hover{text-decoration:underline}
     return out;
   }
   /* ---------- render: 어제 대비 변동 배너 ---------- */
+  function firstNhArea(){
+    if((NH_AREA[S.area] || 0) > 0) return S.area;
+    const up = AREAS.find(a => (NH_AREA[a] || 0) > 0);
+    if(up) return up;
+    if((TIE_AREA[S.area] || 0) > 0) return S.area;
+    return AREAS.find(a => (TIE_AREA[a] || 0) > 0) || "";
+  }
+  function jumpToToday(area){
+    const a = area || firstNhArea();
+    if(!a) return;
+    if(S.area !== a){ S.area = a; syncButtons("area"); }
+    S.dong = "";
+    S.rt = "매매"; syncButtons("rtype");
+    S.todayAll = false; S.nhFlow = ""; S.listN = PAGE; S.onlyNew = false;
+    drawAll();
+    const card = $("recentCard");
+    if(card && card.scrollIntoView) card.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+    const first = $("recent").querySelector(".nhcard");
+    if(first && first.focus) first.focus({preventScroll:true});
+  }
   function drawDiff(){
     const n = NEW_TOTAL;
     const upN = CHANGES.filter(c => c.kind === "up").length;
     const downN = CHANGES.filter(c => c.kind === "down").length;
     const newN = CHANGES.filter(c => c.kind === "new").length;
+    const nh = NH_SALES_TOTAL;
+    const tie = TIE_SALES_TOTAL;
+    const nhHtml = nh > 0
+      ? `<a class="nhlink" id="diffNhLink" href="#recentCard" data-area="${esc(firstNhArea())}" aria-label="단지 신고가 ${fmtInt(nh)}건 — 오늘 등록된 실거래가 보기">단지 신고가 <b>${fmtInt(nh)}건</b></a>`
+      : `단지 신고가 <b class="nhnum">${fmtInt(nh)}건</b>`;
+    const tieHtml = tie > 0 ? `최고가 타이 <b class="tienum">${fmtInt(tie)}건</b>` : "";
     $("diffRange").textContent = TODAY_UPD
       ? (HAS_PREV && PREV_DATE
         ? `${PREV_DATE === TODAY_UPD ? "같은 날 직전 갱신" : "어제(" + PREV_DATE.slice(5) + ")"} → 오늘(${TODAY_UPD.slice(5)}) 기준`
@@ -978,28 +1207,35 @@ footer.foot a:hover{text-decoration:underline}
       html = '<span class="none">갱신 정보가 없어 변동을 표시할 수 없습니다.</span>';
     } else if(!HAS_PREV){
       html = (n > 0
-        ? `오늘 새 실거래 <b class="ac">${fmtInt(n)}건</b>`
-        : `<span class="none">오늘 새로 확인된 거래 없음 · 직전 갱신 기준일 ${esc(PREV_DATE || TODAY_UPD)}</span>`)
-        + `<small>직전 기준 최고가 정보가 없어 최고가 변동 표시는 다음 갱신부터 나옵니다.</small>`;
+        ? `오늘 새 실거래 <b class="ac">${fmtInt(n)}건</b> · ${nhHtml}${tie ? " · " + tieHtml : ""}`
+        : `<span class="none">오늘 새로 확인된 거래 없음</span> · ${nhHtml}`)
+        + `<small>직전 기준 최고가 정보가 없어 지역 최고가 변동 표시는 다음 갱신부터 나옵니다.</small>`;
     } else if(n === 0 && CHANGES.length === 0){
-      html = `<span class="none">오늘 새로 확인된 거래 없음 · 직전 갱신 기준일 ${esc(PREV_DATE || TODAY_UPD)}</span><small>어제 최고가와 비교해 달라진 타입이 없습니다.</small>`;
+      html = `<span class="none">오늘 새로 확인된 거래 없음 · 단지 신고가 <b class="nhnum">0건</b> · 직전 갱신 기준일 ${esc(PREV_DATE || TODAY_UPD)}</span><small>어제 최고가와 비교해 달라진 타입이 없습니다.</small>`;
     } else {
       const extras = [];
-      if(downN) extras.push(`최고가 변경 <b class="down">${fmtInt(downN)}건</b>`);
+      if(downN) extras.push(`지역 최고가 변경 <b class="down">${fmtInt(downN)}건</b>`);
       if(newN) extras.push(`신규 타입 <b class="ac">${fmtInt(newN)}건</b>`);
-      html = `오늘 새 실거래 <b class="ac">${fmtInt(n)}건</b> · 최고가 갱신 <b class="up">${fmtInt(upN)}건</b>`
+      html = `오늘 새 실거래 <b class="ac">${fmtInt(n)}건</b> · ${nhHtml}${tie ? " · " + tieHtml : ""} · 지역 최고가 갱신 <b class="up">${fmtInt(upN)}건</b>`
         + (extras.length ? ` · ${extras.join(" · ")}` : "")
         + (n === 0 ? `<small>오늘 새로 등록된 거래는 없지만 최고가가 달라진 타입이 있습니다.</small>` : "");
     }
     $("diffMain").innerHTML = html;
-    $("diffChips").innerHTML = CHANGES.map(c => `<button type="button" class="dchip k-${c.kind}" data-area="${esc(c.area)}" data-bi="${c.bi}"><span>${esc(c.area)} ${esc(c.band)}</span> ${esc(chgText(c))}</button>`).join("");
+    const nhChips = AREAS.filter(a => (NH_AREA[a] || 0) > 0)
+      .map(a => `<button type="button" class="dchip k-newhigh" data-nh-area="${esc(a)}"><span>🔥 ${esc(a)} 신고가</span> ${fmtInt(NH_AREA[a])}건</button>`).join("");
+    const tieChips = AREAS.filter(a => (TIE_AREA[a] || 0) > 0)
+      .map(a => `<button type="button" class="dchip k-tie" data-nh-area="${esc(a)}"><span>${esc(a)} 최고가 타이</span> ${fmtInt(TIE_AREA[a])}건</button>`).join("");
+    $("diffChips").innerHTML = nhChips + tieChips + CHANGES.map(c => `<button type="button" class="dchip k-${c.kind}" data-area="${esc(c.area)}" data-bi="${c.bi}"><span>${esc(c.area)} ${esc(c.band)}</span> ${esc(chgText(c))}</button>`).join("");
+    $("diffChips").querySelectorAll("button[data-nh-area]").forEach(el => {
+      el.addEventListener("click", () => jumpToToday(el.dataset.nhArea));
+    });
     $("diffChips").querySelectorAll("button[data-area]").forEach(el => {
       el.addEventListener("click", () => {
         const a = el.dataset.area;
         const bi = +el.dataset.bi;
         if(S.area !== a){
           S.area = a; syncButtons("area"); S.dong = ""; S.type = S.rt; syncButtons("type");
-          S.listN = PAGE; S.onlyNew = false;
+          S.listN = PAGE; S.onlyNew = false; S.todayAll = false; S.nhFlow = "";
         }
         S.open = bi;
         S.flow = false;
@@ -1009,6 +1245,11 @@ footer.foot a:hover{text-decoration:underline}
         const tc = $("top").querySelector(`.tcard[data-i="${bi}"]`);
         if(tc && tc.focus) tc.focus({preventScroll:true});
       });
+    });
+    const nhLink = $("diffNhLink");
+    if(nhLink) nhLink.addEventListener("click", ev => {
+      ev.preventDefault();
+      jumpToToday(nhLink.dataset.area || firstNhArea());
     });
   }
 
@@ -1028,7 +1269,9 @@ footer.foot a:hover{text-decoration:underline}
     NEWCNT = {};
     AREAS.forEach(a => { NEWCNT[a] = D.filter(r => isNewRow(r) && r.r === a).length; });
     CHANGES = highChangesAll();
+    computeNewHighs();
     S.dong = ""; S.open = 2; S.flow = false; S.listN = PAGE; S.newsAll = false; S.onlyNew = false;
+    S.todayAll = false; S.nhFlow = ""; S.todayN = 6;
     $("topChgNote").textContent = HAS_PREV && PREV_DATE
       ? ` 배지(최고가 갱신·변경·신규)는 ${PREV_DATE === TODAY_UPD ? "같은 날 직전 갱신" : "어제(" + PREV_DATE + ")"} 데이터와 비교한 결과입니다.`
       : "";
@@ -1038,7 +1281,7 @@ footer.foot a:hover{text-decoration:underline}
   function drawAll(){ drawDiff(); drawTop(); drawRecent(); drawRank(); drawNew(); draw(); }
 
   function buildControls(){
-    makeButtons("area", "area", AREAS, () => { S.dong = ""; S.open = 2; S.flow = false; S.listN = PAGE; S.onlyNew = false; drawAll(); },
+    makeButtons("area", "area", AREAS, () => { S.dong = ""; S.open = 2; S.flow = false; S.listN = PAGE; S.onlyNew = false; S.todayAll = false; S.nhFlow = ""; drawAll(); },
       v => {
         const n = NEWCNT[v] || 0;
         if(n > 0) return {text: fmtInt(n), chg: false, title: `오늘 새로 확인된 거래 ${fmtInt(n)}건`};
@@ -1048,8 +1291,8 @@ footer.foot a:hover{text-decoration:underline}
     makeButtons("type", "type", TYPES, () => { S.listN = PAGE; draw(); });
     makeButtons("ntype", "nt", TYPES, () => { S.newsAll = false; drawNew(); });
     makeButtons("rank", "rank", RANKS, drawRank);
-    makeButtons("rtype", "rt", TYPES, drawRecent);
-    makeButtons("rsort", "rsort", RSORTS, drawRecent);
+    makeButtons("rtype", "rt", TYPES, () => { S.todayAll = false; S.nhFlow = ""; drawRecent(); });
+    makeButtons("rsort", "rsort", RSORTS, () => { drawRecent(); });
 
     $("size").value = $("size").value || "60,86";
     $("size").onchange = () => { S.listN = PAGE; draw(); };
@@ -1057,7 +1300,7 @@ footer.foot a:hover{text-decoration:underline}
     $("lsort").onchange = () => { S.lsort = $("lsort").value; S.listN = PAGE; drawList(); };
     let qTimer = 0;
     $("q").oninput = () => { clearTimeout(qTimer); qTimer = setTimeout(() => { S.listN = PAGE; draw(); }, 120); };
-    $("dongSel").onchange = () => { S.dong = $("dongSel").value; drawRecent(); };
+    $("dongSel").onchange = () => { S.dong = $("dongSel").value; S.nhFlow = ""; drawRecent(); };
 
     $("recentMore").onclick = () => {
       S.type = S.rt; syncButtons("type");
@@ -1068,6 +1311,7 @@ footer.foot a:hover{text-decoration:underline}
       const el = $("listCard");
       if(el && el.scrollIntoView) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
     };
+    $("recentTodayMore").onclick = () => { S.todayAll = !S.todayAll; drawRecent(); };
     $("listMore").onclick = () => { S.listN += PAGE; drawList(); };
     $("onlyNew").onclick = () => { S.onlyNew = !S.onlyNew; S.listN = PAGE; drawList(); };
     $("more").onclick = () => { S.newsAll = !S.newsAll; drawNew(); };
