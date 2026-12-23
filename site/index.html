@@ -93,8 +93,29 @@ details.links summary small{font-weight:500;font-size:12px}
 #area button{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:8px 4px;font-size:14px;font-weight:600;white-space:nowrap;min-height:44px}
 #area button[aria-pressed="true"]{box-shadow:0 4px 12px color-mix(in srgb,var(--ac) 32%,transparent)}
 
-/* 타입별 최고가 */
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+/* 타입별 최고가 (통합 카드) */
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.tcard{display:flex;flex-direction:column;gap:5px;min-width:0;padding:11px 10px 10px;background:var(--card);border:2px solid var(--line);border-radius:16px;color:var(--fg);transition:border-color .15s,background .15s,box-shadow .15s;scroll-margin-top:70px}
+.tcard.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card));box-shadow:0 6px 16px color-mix(in srgb,var(--c) 18%,transparent)}
+.tcard:focus{outline:none}
+.tcard:focus-visible{outline:3px solid color-mix(in srgb,var(--c) 55%,transparent);outline-offset:2px}
+.tcard.is-empty{opacity:.72;border-style:dashed}
+.tchead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:4px;min-height:30px}
+.tcard .bandlbl{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,var(--card));color:color-mix(in srgb,var(--c) 70%,#000);font-size:12px;font-weight:800;letter-spacing:-.2px}
+.tcard .cchg{align-items:flex-start;padding:1px 5px 2px}
+.tcard .price{font-size:19px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:-.4px}
+.tcard .stick{height:64px}
+.tcard .stick i{width:64%;max-width:76px}
+.tname{display:flex;flex-wrap:wrap;align-items:center;gap:3px;min-height:2.6em;font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.2px;overflow-wrap:anywhere}
+.tmeta{display:block;font-size:11.5px;line-height:1.45;color:var(--mut);font-variant-numeric:tabular-nums}
+.tmeta span{white-space:nowrap}
+.tcard .dprev{margin-top:0;font-size:11.5px;line-height:1.45}
+.tacts{display:flex;gap:6px;margin-top:auto;padding-top:4px}
+.tacts .act{flex:1;min-width:0;padding:0 8px;font-size:13px}
+.tnone{font-size:12px;line-height:1.45;color:var(--mut);margin:0}
+@media (min-width:601px){
+  .tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 .col{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:12px 2px 10px;background:var(--card);border:2px solid var(--line);border-radius:16px;color:var(--fg);font-weight:400;min-height:44px;transition:border-color .15s,background .15s,transform .1s}
 .col:hover:not(:disabled){border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 .col:active:not(:disabled){transform:translateY(1px)}
@@ -104,18 +125,13 @@ details.links summary small{font-weight:500;font-size:12px}
 .stick{height:104px;width:100%;display:flex;align-items:flex-end;justify-content:center}
 .stick i{display:block;width:58%;max-width:52px;border-radius:10px 10px 4px 4px;background:var(--c);transition:height .25s ease}
 .bandlbl{font-size:11.5px;font-weight:600;color:var(--mut);white-space:nowrap}
-.detail{margin-top:12px;padding:14px;border-radius:14px;background:var(--bg);border-left:4px solid var(--c)}
-.dhead{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
-.dname{min-width:0}
-.dname strong{display:block;font-size:17px;font-weight:800;letter-spacing:-.3px;line-height:1.3;overflow-wrap:anywhere}
-.dname small{display:block;margin-top:3px;font-size:12.5px;color:var(--mut)}
-.dprice{flex:none;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
-.dacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .act{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 14px;font:inherit;font-size:13.5px;font-weight:600;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer}
 .act:hover{border-color:var(--ac)}
 .act[aria-expanded="true"]{border-color:var(--ac);color:var(--ac);background:var(--chip)}
-.flowbox{margin-top:10px}
-.flowbox small{display:block;font-size:12px;margin-bottom:4px}
+.flowbox{margin-top:10px;padding:12px 10px 6px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;background:var(--bg)}
+.flowhead{display:flex;align-items:baseline;gap:2px 8px;flex-wrap:wrap;margin-bottom:2px}
+.flowhead b{font-size:13.5px;font-weight:800;letter-spacing:-.2px}
+.flowhead small{font-size:11.5px;color:var(--mut);line-height:1.4}
 
 /* 최근 실거래 / BEST 3 */
 #rtype button,#rsort button{padding:6px 13px;font-size:13px;font-weight:600;border-radius:999px;min-height:44px}
@@ -205,6 +221,7 @@ td .rent{font-size:11.5px;color:var(--mut);font-weight:500}
   .cchg.k-up,.dchip.k-up{color:var(--up)}
   .cchg.k-down,.dchip.k-down{color:var(--down)}
   .cchg.k-new,.dchip.k-new{color:var(--ac)}
+  .tcard .bandlbl{color:color-mix(in srgb,var(--c) 62%,#fff);background:color-mix(in srgb,var(--c) 20%,var(--card))}
 }
 
 /* v4: 지역 탭 오늘 신규 뱃지 */
@@ -246,8 +263,11 @@ footer.foot a:hover{text-decoration:underline}
   .diffmain{font-size:14px}
   .card{padding:14px 12px;border-radius:16px}
   header{padding:18px 16px;border-radius:18px}
-  .cols{gap:6px}
-  .cols .stick{height:88px}
+  .tgrid{gap:6px}
+  .tcard{padding:10px 8px 9px}
+  .tcard .stick{height:56px}
+  .tcard .price{font-size:17.5px}
+  .tname{font-size:12.5px}
   .pod .stick{height:70px}
   table{font-size:12px}
   td,th{padding:9px 6px}
@@ -296,7 +316,7 @@ footer.foot a:hover{text-decoration:underline}
 <section class="card" id="topCard" aria-labelledby="topTitle">
   <h2 id="topTitle">타입별 최고가</h2>
   <div id="top"></div>
-  <p class="note">최근 3개월 매매 기준 · 전용면적 구간 <b>59㎡ 이하(~66) · 74㎡(66~80) · 84㎡(80~90) · 99㎡↑(90~)</b>으로 빠진 구간 없이 전체 면적을 집계합니다.<span id="topChgNote"></span></p>
+  <p class="note">최근 3개월 매매 기준 · 전용면적 구간 <b>59㎡ 이하(~66) · 74㎡(66~80) · 84㎡(80~90) · 99㎡↑(90~)</b>으로 빠진 구간 없이 전체 면적을 집계합니다. <b>전용 30㎡ 미만 초소형은 제외</b>합니다.<span id="topChgNote"></span></p>
 </section>
 
 <section class="card" id="recentCard" aria-labelledby="recentTitle">
@@ -315,7 +335,7 @@ footer.foot a:hover{text-decoration:underline}
   <h2 id="bestTitle">단지 BEST 3</h2>
   <div class="row" id="rank" role="group" aria-label="BEST 3 기준"></div>
   <div id="best"></div>
-  <p class="note">매매, 최근 3개월 기준. 평단가는 <b>전용면적 3.3㎡당 중위가격</b>이라, 흔히 말하는 분양(공급)면적 평단가보다 높게 나옵니다. 평단가 순위는 3건 이상 거래된 곳만 비교합니다.</p>
+  <p class="note">매매, 최근 3개월 기준. 평단가는 <b>전용면적 3.3㎡당 중위가격</b>이라, 흔히 말하는 분양(공급)면적 평단가보다 높게 나옵니다. 평단가 순위는 3건 이상 거래된 곳만 비교합니다. <b>전용 30㎡ 미만 초소형은 제외</b>합니다.</p>
 </section>
 
 <h2 id="trendTitle" class="secttl">거래 동향</h2>
@@ -395,6 +415,7 @@ footer.foot a:hover{text-decoration:underline}
     {label:"99㎡↑",     lo:90, hi:Infinity, color:"#e8743b", rangeText:"전용 90㎡ 이상"}
   ];
   const PAGE = 50;
+  const MIN_M2 = 30; // 전용 30㎡ 미만 초소형은 평단가·BEST 3·타입별 최고가 집계에서 제외
   const TODAY = new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date());
 
   const S = {
@@ -481,7 +502,7 @@ footer.foot a:hover{text-decoration:underline}
     const from = shiftMonths(U.y, U.m, U.d, -3);
     const out = [];
     for(const area of AREAS){
-      const sales = D.filter(r => r.t === "매매" && r.r === area && r.m2 > 0 && r.date >= from);
+      const sales = D.filter(r => r.t === "매매" && r.r === area && r.m2 >= MIN_M2 && r.date >= from);
       BANDS.forEach((b, i) => {
         const cur = sales.filter(r => r.m2 >= b.lo && r.m2 < b.hi).reduce((x, r) => (!x || r.price > x.price) ? r : x, null);
         const ch = highChange(area, b.label, cur);
@@ -495,9 +516,41 @@ footer.foot a:hover{text-decoration:underline}
     if(ch.kind === "new") return '<span class="cchg k-new"><b>신규</b></span>';
     return `<span class="cchg k-${ch.kind}"><span class="chgtag">최고가 ${ch.kind === "up" ? "갱신" : "변경"}</span><b>${ch.kind === "up" ? "▲ +" : "▼ -"}${fmtDon(ch.delta)}</b></span>`;
   }
+  function topCard(i, b, x, hi){
+    const sel = !!x && S.open === i;
+    if(!x){
+      return `<article class="tcard is-empty" style="--c:${b.color}" data-i="${i}" tabindex="-1">
+        <div class="tchead"><span class="bandlbl" title="${esc(b.rangeText)}">${esc(b.label)}</span></div>
+        <b class="price">-</b>
+        <div class="stick" aria-hidden="true"><i style="height:0%"></i></div>
+        <p class="tnone">최근 3개월 매매 거래 없음</p>
+      </article>`;
+    }
+    const ch = highChange(S.area, b.label, x);
+    const href = mapUrl(x.r, `${x.dong} ${x.apt}`);
+    const prevTxt = !ch ? "" : ch.kind === "new"
+      ? `<div class="dprev">직전 기준 이 타입 거래 없음 → <span class="ac">신규</span></div>`
+      : `<div class="dprev" title="${esc(ch.prev.apt ? "어제 최고가: " + eok(num(ch.prev.price)) + " (" + ch.prev.apt + ")" : "")}">어제 최고가 ${eok(num(ch.prev.price))} → <span class="${ch.kind}">${ch.kind === "up" ? "최고가 갱신 ▲ +" : "최고가 변경 ▼ -"}${fmtDon(ch.delta)}</span></div>`;
+    const open = sel && S.flow;
+    return `<article class="tcard${sel ? " sel" : ""}" style="--c:${b.color}" data-i="${i}" tabindex="-1"${sel ? ' aria-current="true"' : ""}>
+      <div class="tchead">
+        <span class="bandlbl" title="${esc(b.rangeText)}">${esc(b.label)}</span>
+        ${chgBadge(ch)}
+      </div>
+      <b class="price">${eok(x.price)}</b>
+      <div class="stick" aria-hidden="true"><i style="height:${Math.max(3, x.price / hi * 100).toFixed(1)}%"></i></div>
+      <div class="tname"><span>${esc(x.apt)}</span>${isNewRow(x) ? '<span class="new">NEW</span>' : ""}</div>
+      <small class="tmeta"><span>${esc(x.dong)}</span> · <span>${x.m2.toFixed(1)}㎡</span> · <span>${esc(x.floor || "-")}층</span> · <span>${esc(x.date.slice(2))}</span></small>
+      ${prevTxt}
+      <div class="tacts">
+        <a class="act" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x.apt)} 네이버 지도에서 보기">지도</a>
+        <button type="button" class="act flowbtn" data-i="${i}" aria-expanded="${open}" aria-controls="flowBox">흐름</button>
+      </div>
+    </article>`;
+  }
   function drawTop(){
     const from = shiftMonths(U.y, U.m, U.d, -3);
-    const sales = D.filter(r => r.t === "매매" && inArea(r) && r.m2 > 0);
+    const sales = D.filter(r => r.t === "매매" && inArea(r) && r.m2 >= MIN_M2);
     const best = BANDS.map(b => sales
       .filter(r => r.m2 >= b.lo && r.m2 < b.hi && r.date >= from)
       .reduce((x, r) => (!x || r.price > x.price) ? r : x, null));
@@ -505,58 +558,38 @@ footer.foot a:hover{text-decoration:underline}
     $("topTitle").textContent = `${S.area} 타입별 최고가 (매매, 최근 3개월)`;
     if(!best[S.open]){ const fi = best.findIndex(Boolean); if(fi >= 0) S.open = fi; }
     const cur = best[S.open];
+    if(!cur) S.flow = false;
 
-    let h = '<div class="cols" role="group" aria-label="전용면적 구간 선택">' + BANDS.map((b, i) => {
-      const x = best[i];
-      const ch = highChange(S.area, b.label, x);
-      return `<button type="button" class="col" style="--c:${b.color}" data-i="${i}" aria-pressed="${!!x && S.open === i}" ${x ? "" : "disabled"} aria-label="${esc(S.area)} ${esc(b.label)} 최고가 ${x ? esc(eok(x.price)) : "거래 없음"}${ch ? " · " + esc(chgText(ch)) : ""}">
-        <b class="price">${x ? eok(x.price) : "-"}</b>
-        ${chgBadge(ch)}
-        <div class="stick" aria-hidden="true"><i style="height:${x ? Math.max(3, x.price / hi * 100).toFixed(1) : 0}%"></i></div>
-        <span class="bandlbl" title="${esc(b.rangeText)}">${esc(b.label)}</span>
-      </button>`;
-    }).join("") + '</div>';
+    let h = '<div class="tgrid" role="list" aria-label="전용면적 구간별 최고가">' +
+      BANDS.map((b, i) => topCard(i, b, best[i], hi)).join("") + '</div>';
 
-    if(cur){
+    if(S.flow && cur){
       const b = BANDS[S.open];
-      const href = mapUrl(cur.r, `${cur.dong} ${cur.apt}`);
-      const curCh = highChange(S.area, b.label, cur);
-      const prevTxt = !curCh ? "" : curCh.kind === "new"
-        ? `<div class="dprev">직전 기준 이 타입 거래 없음 → <span class="ac">신규</span></div>`
-        : `<div class="dprev">어제 최고가 ${eok(num(curCh.prev.price))}${curCh.prev.apt ? " (" + esc(curCh.prev.apt) + ")" : ""} → <span class="${curCh.kind}">${curCh.kind === "up" ? "최고가 갱신 ▲ +" : "최고가 변경 ▼ -"}${fmtDon(curCh.delta)}</span></div>`;
-      h += `<div class="detail" style="--c:${b.color}">
-        <div class="dhead">
-          <div class="dname"><strong>${esc(cur.apt)}</strong>
-            <small>${esc(cur.r)} · ${esc(cur.dong)} · ${cur.m2.toFixed(1)}㎡ · ${esc(cur.floor || "-")}층 · ${esc(cur.date.slice(2))} 계약</small></div>
-          <span class="dprice">${eok(cur.price)}</span>
+      h += `<div class="flowbox" id="flowBox" style="--c:${b.color}">
+        <div class="flowhead"><b>📈 ${esc(b.label)} 가격 흐름</b><small>${esc(cur.apt)} · 월별 매매 중위가 (억원)</small></div>
+        <div class="chartwrap">
+          <svg id="flow" viewBox="0 0 600 190" role="img" aria-label="${esc(cur.apt)} ${esc(b.label)} 가격 흐름 선 그래프" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="tip" id="flowTip" hidden></div>
         </div>
-        ${prevTxt}
-        <div class="dacts">
-          <a class="act" href="${esc(href)}" target="_blank" rel="noopener noreferrer">📍 지도 보기</a>
-          <button type="button" class="act" id="flowBtn" aria-expanded="${S.flow}">📈 가격 흐름${S.flow ? " 접기" : ""}</button>
-        </div>
-        ${S.flow ? `<div class="flowbox"><small>${esc(cur.apt)} · ${esc(b.label)} 월별 매매 중위가 (억원)</small>
-          <div class="chartwrap">
-            <svg id="flow" viewBox="0 0 600 190" role="img" aria-label="${esc(cur.apt)} 가격 흐름 선 그래프" preserveAspectRatio="xMidYMid meet"></svg>
-            <div class="tip" id="flowTip" hidden></div>
-          </div></div>` : ""}
       </div>`;
-    } else {
-      h += '<p class="empty">최근 3개월 매매 거래가 없습니다.</p>';
     }
     $("top").innerHTML = h;
 
-    $("top").querySelectorAll("button[data-i]").forEach(el => {
-      el.addEventListener("click", () => { const i = +el.dataset.i; if(i === S.open) return; S.open = i; drawTop(); });
+    $("top").querySelectorAll("button.flowbtn").forEach(el => {
+      el.addEventListener("click", () => {
+        const i = +el.dataset.i;
+        if(S.flow && S.open === i){ S.flow = false; }
+        else { S.open = i; S.flow = true; }
+        drawTop();
+        const again = $("top").querySelector(`button.flowbtn[data-i="${i}"]`);
+        if(again && again.focus) again.focus({preventScroll:true});
+      });
     });
-    if(cur){
-      $("flowBtn").addEventListener("click", () => { S.flow = !S.flow; drawTop(); });
-      if(S.flow){
-        const b = BANDS[S.open];
-        const same = sales.filter(x => x.apt === cur.apt && x.dong === cur.dong && x.r === cur.r && x.m2 >= b.lo && x.m2 < b.hi);
-        const vals = MS.map(k => med(same.filter(x => x.date.startsWith(k)).map(x => x.price)));
-        drawChart("flow", vals, 190, false, v => (v / 10000).toFixed(2), "억원");
-      }
+    if(S.flow && cur){
+      const b = BANDS[S.open];
+      const same = sales.filter(x => x.apt === cur.apt && x.dong === cur.dong && x.r === cur.r && x.m2 >= b.lo && x.m2 < b.hi);
+      const vals = MS.map(k => med(same.filter(x => x.date.startsWith(k)).map(x => x.price)));
+      drawChart("flow", vals, 190, false, v => (v / 10000).toFixed(2), "억원");
     }
   }
 
@@ -578,7 +611,7 @@ footer.foot a:hover{text-decoration:underline}
   /* ---------- render: 최근 실거래 ---------- */
   function drawRecent(){
     const from = shiftDays(U.y, U.m, U.d, -30);
-    const inAreaRows = D.filter(r => r.t === S.rt && r.date >= from && inArea(r));
+    const inAreaRows = D.filter(r => r.t === S.rt && r.date >= from && inArea(r) && r.m2 >= MIN_M2);
     const dongs = [...new Set(inAreaRows.map(r => r.dong))].sort((a,b) => a.localeCompare(b, "ko"));
     if(!dongs.includes(S.dong)) S.dong = "";
     const sel = $("dongSel");
@@ -594,7 +627,7 @@ footer.foot a:hover{text-decoration:underline}
     }).slice(0, 3);
 
     $("recentTitle").textContent = `${S.area} 동네별 최근 실거래 BEST 3`;
-    $("recentNote").innerHTML = `계약일 최근 30일 거래 중 3건. <span class="new">NEW</span>는 ${TODAY_UPD ? (TODAY_UPD === TODAY ? "오늘" : esc(TODAY_UPD.slice(5))) + " " : ""}국토부 실거래가에 새로 등록(확인)된 거래입니다.`;
+    $("recentNote").innerHTML = `계약일 최근 30일 거래 중 3건. <span class="new">NEW</span>는 ${TODAY_UPD ? (TODAY_UPD === TODAY ? "오늘" : esc(TODAY_UPD.slice(5))) + " " : ""}국토부 실거래가에 새로 등록(확인)된 거래입니다. 전용 30㎡ 미만 초소형은 제외합니다.`;
     $("recent").innerHTML = sorted.length ? pods(sorted.map(r => ({
       h: Math.max(1, r.price || r.rent || 1),
       value: eok(r.price),
@@ -608,7 +641,7 @@ footer.foot a:hover{text-decoration:underline}
   /* ---------- render: 단지/동네 BEST 3 ---------- */
   function drawRank(){
     const from = shiftMonths(U.y, U.m, U.d, -3);
-    const sales = D.filter(r => r.t === "매매" && inArea(r) && r.date >= from && r.m2 > 0);
+    const sales = D.filter(r => r.t === "매매" && inArea(r) && r.date >= from && r.m2 >= MIN_M2);
     const mode = RANKS.indexOf(S.rank);
     const g = new Map();
     sales.forEach(r => {
@@ -634,7 +667,7 @@ footer.foot a:hover{text-decoration:underline}
       sub: `${mode === 2 ? esc(x.f.r) : esc(x.f.dong)}<br>${mode === 0 ? "평단가 " + esc(eok(x.py)) : fmtInt(x.n) + "건"}`
     }));
     $("best").innerHTML = list.length
-      ? pods(list) + `<small class="note" style="display:block;margin-top:4px">${mode === 0 ? "최근 3개월 매매 거래 건수 기준" : "3건 이상 거래된 곳만 비교합니다."}</small>`
+      ? pods(list) + `<small class="note" style="display:block;margin-top:4px">${mode === 0 ? "최근 3개월 매매 거래 건수 기준" : "3건 이상 거래된 곳만 비교합니다."} · 전용 30㎡ 미만 초소형 제외</small>`
       : '<p class="empty">최근 3개월 매매 거래가 없습니다.</p>';
   }
 
@@ -963,14 +996,18 @@ footer.foot a:hover{text-decoration:underline}
     $("diffChips").querySelectorAll("button[data-area]").forEach(el => {
       el.addEventListener("click", () => {
         const a = el.dataset.area;
+        const bi = +el.dataset.bi;
         if(S.area !== a){
           S.area = a; syncButtons("area"); S.dong = ""; S.type = S.rt; syncButtons("type");
-          S.listN = PAGE; S.onlyNew = false; S.flow = false;
+          S.listN = PAGE; S.onlyNew = false;
         }
-        S.open = +el.dataset.bi;
+        S.open = bi;
+        S.flow = false;
         drawAll();
         const card = $("topCard");
         if(card && card.scrollIntoView) card.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+        const tc = $("top").querySelector(`.tcard[data-i="${bi}"]`);
+        if(tc && tc.focus) tc.focus({preventScroll:true});
       });
     });
   }
