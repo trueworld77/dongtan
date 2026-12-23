@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>경기 아파트 청약 일정</title>
+<style>
+:root{--bg:#f2f4f8;--card:#fff;--fg:#1b2330;--mut:#697386;--line:#e8ebf2;--ac:#2f62e8;--red:#e5484d}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#1a1f29;--fg:#e8ebf0;--mut:#98a2b3;--line:#2a313e;--ac:#6f9bff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+header{background:linear-gradient(135deg,#1b3a8f,#2f6ae8 60%,#21a2c4);color:#fff;border-radius:18px;padding:20px}header h1{margin:0;font-size:22px}header a{color:#fff;font-size:13px}header small{display:block;color:#dbe6ff}
+h2{font-size:16px;margin:22px 0 8px}small,.mut{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button,.act{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;text-decoration:none;cursor:pointer}
+button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.top{display:flex;justify-content:space-between;gap:8px}.top b{font-size:16px}
+.dday{flex:none;align-self:flex-start;border-radius:8px;padding:1px 9px;font-weight:700;font-size:13px;background:var(--line)}.hot{background:var(--red);color:#fff}
+ul{list-style:none;margin:10px 0;padding:0;border-left:2px solid var(--line)}li{padding:1px 0 1px 10px;font-size:13px;display:flex;gap:10px}li span:first-child{width:56px;color:var(--mut)}li.done{opacity:.45}li.now{font-weight:700;color:var(--ac)}
+summary{cursor:pointer;margin-top:22px;font-weight:700}
+.item{background:var(--card);border-bottom:1px solid var(--line)}.item:last-child{border:0}.item summary{margin:0;padding:10px 12px;font-weight:400;display:flex;gap:8px;align-items:center;list-style:none}.item summary::-webkit-details-marker{display:none}
+.item .nm,.plan .nm{flex:1;min-width:0}.item .nm b{display:block;font-size:14px}.item .card{border:0;margin:0;padding-top:0}
+.box{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}.plan{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.plan:last-child{border:0}
+</style></head><body><main>
+<header><a href="index.html">← 홈</a><h1>아파트 청약 일정</h1><small id="updated"></small></header>
+<div class="row" id="regions" aria-label="관심지역"></div>
+<div id="list"></div>
+<small>출처: 한국부동산원 청약홈, LH. 최근 120일 안에 공고된 분양만 보여줍니다. 일정과 자격은 반드시 공고문에서 확인하세요. ☆ 표시는 이 기기에만 저장됩니다.</small>
+</main><script>
+// 지역 추가: 여기에 이름과 검색 낱말을 넣으면 됩니다 (LH는 공고명에 지역이 낱말로 들어가야 잡힙니다)
+const REGIONS={"화성":["화성","동탄","병점"],"수원":["수원","광교","당수"],"과천":["과천"],"경기 기타":[]};
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}}, save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const TODAY=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Seoul"});
+let sel=load("cy-regions",["화성","수원","과천"]), star=load("cy-star",[]), ITEMS=[], PLANS=[], openIds=new Set();
+function regionOf(i){const text=i.src==="LH"?i.name:i.addr;
+  return Object.keys(REGIONS).find(k=>REGIONS[k].some(w=>text.includes(w)))||"경기 기타"}
+const diff=d=>Math.round((Date.parse(d)-Date.parse(TODAY))/864e5);
+const md=d=>d.slice(5).replace("-",".");
+function badge(i){
+  if(!i.end)return '<span class="dday">일정 확인</span>';
+  if(i.end<TODAY)return '<span class="dday">마감</span>';
+  if(i.start&&i.start>TODAY){const n=diff(i.start);return `<span class="dday${n<=3?" hot":""}">접수 D-${n}</span>`}
+  const n=diff(i.end);return `<span class="dday hot">${n?"마감 D-"+n:"오늘 마감"}</span>`;
+}
+function card(i){
+  const steps=i.steps.map(s=>{const end=s.e||s.s, cls=end<TODAY?"done":s.s<=TODAY?"now":"";
+    return `<li class="${cls}"><span>${s.n}</span><span>${md(s.s)}${s.e&&s.e!==s.s?" ~ "+md(s.e):""}</span></li>`}).join("");
+  const on=star.includes(i.id), url=/^https?:\/\//.test(i.url)?i.url:"";
+  return `<div class="card"><div class="top"><b>${esc(i.name)}</b>${badge(i)}</div>
+  <small>${i.src} · ${esc(i.addr)}${i.units?" · "+esc(i.units)+"세대":""}</small><ul>${steps}</ul>
+  <div class="row" style="margin:0"><button data-star="${esc(i.id)}" aria-pressed="${on}">${on?"★ 관심":"☆ 관심"}</button>
+  ${url?`<a class="act" href="${esc(url)}" target="_blank" rel="noopener">공고 보기</a>`:""}
+  ${i.src==="청약홈"?`<a class="act" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${encodeURIComponent(i.addr)}">지도</a>`:""}
+  <button data-cal="${esc(i.id)}">캘린더에 담기</button></div></div>`;
+}
+function calendar(i){
+  const d=s=>s.replace(/-/g,""), next=s=>new Date(Date.parse(s)+864e5).toISOString().slice(0,10);
+  const t=s=>String(s).replace(/[\\;,]/g,"\\$&");
+  const ev=i.steps.map((s,k)=>["BEGIN:VEVENT",`UID:${i.id}-${k}`,`DTSTAMP:${d(TODAY)}T000000Z`,`DTSTART;VALUE=DATE:${d(s.s)}`,`DTEND;VALUE=DATE:${d(next(s.e||s.s))}`,`SUMMARY:${t(s.n+" "+i.name)}`,"END:VEVENT"].join("\r\n"));
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//cheongyak//KO",...ev,"END:VCALENDAR"].join("\r\n")],{type:"text/calendar"}));
+  a.download="cheongyak.ics";a.click();
+}
+const nextDay=i=>(i.start&&i.start>TODAY?i.start:i.end)||"9999";
+function row(i){
+  return `<details class="item" data-id="${esc(i.id)}"${openIds.has(i.id)?" open":""}><summary><span class="nm"><b>${star.includes(i.id)?"★ ":""}${esc(i.name)}</b><small>${regionOf(i)} · ${i.start?md(i.start)+" ~ ":""}${i.end?md(i.end):"일정 확인"}</small></span>${badge(i)}</summary>${card(i)}</details>`;
+}
+function draw(){
+  $("regions").innerHTML=Object.keys(REGIONS).map(r=>`<button data-r="${r}" aria-pressed="${sel.includes(r)}">${r}</button>`).join("");
+  const mine=ITEMS.filter(i=>sel.includes(regionOf(i)));
+  const closed=i=>(i.end&&i.end<TODAY)||i.status==="접수마감";
+  const live=mine.filter(i=>!closed(i)).sort((a,b)=>nextDay(a).localeCompare(nextDay(b)));
+  const past=mine.filter(closed).sort((a,b)=>(b.end||"").localeCompare(a.end||""));
+  const top=live.slice(0,3), rest=live.slice(3);
+  const plans=PLANS.filter(p=>sel.includes(regionOf({src:"청약홈",addr:p.addr}))).sort((a,b)=>(/^2/.test(a.when)?a.when:"9").localeCompare(/^2/.test(b.when)?b.when:"9"));
+  const box=(a,f,none)=>`<div class="box">${a.map(f).join("")||`<div class="plan mut">${none}</div>`}</div>`;
+  $("list").innerHTML=`<h2>마감·접수 임박 ${top.length}건</h2>`+(top.map(card).join("")||'<div class="card mut">접수 중이거나 예정된 공고가 없습니다.</div>')+
+    `<h2>나머지 일정 ${rest.length}건</h2>`+box(rest,row,"더 없습니다.")+
+    `<h2>분양 예정 (대략)</h2>`+box(plans,p=>`<div class="plan"><span class="nm"><b>${esc(p.name)}</b><br><small>${esc(p.addr)} · ${esc(p.units)} · <a href="${esc(p.src)}" target="_blank" rel="noopener">출처</a></small></span><span class="dday">${esc(p.when)}</span></div>`,"등록된 예정 단지가 없습니다.")+
+    '<small>분양 예정은 인터넷 자료를 옮긴 참고용이며 공식 확정 일정이 아닙니다.</small>'+
+    `<details id="past"><summary>지난 공고 ${past.length}건</summary>${box(past,row,"없습니다.")}</details>`;
+  $("list").querySelectorAll("details.item").forEach(d=>d.ontoggle=()=>d.open?openIds.add(d.dataset.id):openIds.delete(d.dataset.id));
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  const flip=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
+  if(b.dataset.r){sel=flip(sel,b.dataset.r);save("cy-regions",sel);draw()}
+  if(b.dataset.star){star=flip(star,b.dataset.star);save("cy-star",star);draw()}
+  if(b.dataset.cal)calendar(ITEMS.find(i=>i.id===b.dataset.cal));
+});
+const get=f=>fetch(f,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([get("cheongyak.json").catch(()=>null),get("planned.json").catch(()=>[])]).then(([d,p])=>{PLANS=p;
+  if(d){ITEMS=d.items;$("updated").textContent=Object.entries(d.updated).map(([k,v])=>`${k} 갱신 ${v}`).join(" · ")+(d.failed.length?` · 이번에 ${d.failed.join(",")} 실패(이전 자료)`:"")}
+  else $("updated").textContent="공고 자료가 아직 없습니다. Actions에서 cheongyak을 실행해 주세요.";
+  draw()});
+</script></body></html>
