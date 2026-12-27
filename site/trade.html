@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>동탄·병점·산본 아파트 실거래가</title>
-<meta name="description" content="경기 화성 동탄1·동탄2·병점, 군포 산본 아파트 매매·전세·월세 실거래가를 한눈에. 타입별 최고가, 오늘 등록된 실거래가·단지별 신고가, 단지별 거래량·평단가, 월별 중위가격과 거래량 동향을 무료로 확인하세요.">
+<meta name="description" content="경기 화성 동탄1·동탄2·병점, 군포 산본 아파트 매매·전세 실거래가를 한눈에. 타입별 최고가, 오늘 등록된 실거래가·단지별 신고가, 단지별 거래량·평단가, 월별 중위가격과 거래량 동향을 무료로 확인하세요.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#1b3a8f">
 <meta name="color-scheme" content="light dark">
@@ -227,10 +227,10 @@ td .rent{font-size:11.5px;color:var(--mut);font-weight:500}
   .tcard .bandlbl{color:color-mix(in srgb,var(--c) 62%,#fff);background:color-mix(in srgb,var(--c) 20%,var(--card))}
 }
 
-/* v4: 지역 탭 오늘 신규 뱃지 */
-#area button .tbadge{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--new);color:#fff;font-size:10.5px;font-weight:800;line-height:1;vertical-align:1px;font-variant-numeric:tabular-nums}
+/* v4: 지역 탭 오늘 신규 뱃지 (v4c: 거래유형 버튼 #rtype·#ntype에도 표시) */
+#area button .tbadge,#rtype button .tbadge,#ntype button .tbadge{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--new);color:#fff;font-size:10.5px;font-weight:800;line-height:1;vertical-align:1px;font-variant-numeric:tabular-nums}
 #area button .tbadge.chgmark{background:var(--ac);color:var(--on-ac)}
-#area button[aria-pressed="true"] .tbadge{box-shadow:0 0 0 1.5px var(--card)}
+#area button[aria-pressed="true"] .tbadge,#rtype button[aria-pressed="true"] .tbadge,#ntype button[aria-pressed="true"] .tbadge{box-shadow:0 0 0 1.5px var(--card)}
 #area button[aria-pressed="true"] .tbadge.chgmark{background:var(--card);color:var(--ac)}
 
 /* v4b: 오늘 등록된 실거래가 + 단지·전용면적(㎡) 타입별 신고가 / 최고가 타이 */
@@ -268,6 +268,23 @@ td .rent{font-size:11.5px;color:var(--mut);font-weight:500}
 .tdeal .tdmap{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;font-size:12.5px;font-weight:700;text-decoration:none;color:var(--ac);background:var(--chip);border-radius:12px;border:1px solid transparent}
 .tdeal .tdmap:hover{border-color:var(--ac)}
 .nhlink{color:var(--nh);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+/* v4c: 오늘 새 실거래 바로가기 링크 · 빈 상태 바로가기 버튼 · 신규 카드 강조 */
+.newlink{display:inline-flex;align-items:center;gap:3px;min-height:34px;padding:2px 10px 2px 11px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ac) 48%,var(--line));background:color-mix(in srgb,var(--ac) 11%,var(--card));color:var(--ac);font-weight:800;text-decoration:none;line-height:1.35;white-space:nowrap;vertical-align:baseline;transition:background .15s,border-color .15s,box-shadow .15s}
+.newlink b{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:2px;font-variant-numeric:tabular-nums}
+.newlink .newgo{font-size:12px;font-weight:800;line-height:1;margin-left:1px}
+.newlink:hover{background:color-mix(in srgb,var(--ac) 20%,var(--card));border-color:var(--ac);box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 24%,transparent)}
+.newlink:active{transform:translateY(1px)}
+.emptywrap{margin:10px 0 0}
+.emptywrap .empty{margin:0}
+.emptygo{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.gobtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ac) 48%,var(--line));background:var(--chip);color:var(--ac);font-size:13.5px;font-weight:800;letter-spacing:-.2px;line-height:1.3;text-align:center}
+.gobtn:hover{background:color-mix(in srgb,var(--ac) 18%,var(--card));border-color:var(--ac);box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 22%,transparent)}
+.gobtn:active{transform:translateY(1px)}
+@keyframes newflash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 60%,transparent);outline:3px solid var(--ac);outline-offset:2px}70%{box-shadow:0 0 0 10px transparent;outline:3px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:2px}100%{box-shadow:0 0 0 12px transparent;outline:3px solid transparent;outline-offset:2px}}
+.todaylist>article.flash{animation:newflash 1.05s ease-out 2}
+@keyframes rowflash{0%,55%{background:color-mix(in srgb,var(--ac) 24%,transparent)}100%{background:transparent}}
+#news tr.flashrow td{animation:rowflash 1.5s ease-out 2}
 .dchip.k-newhigh{border-color:color-mix(in srgb,var(--nh) 45%,var(--line));color:color-mix(in srgb,var(--nh) 86%,#000);background:color-mix(in srgb,var(--nh) 8%,var(--card))}
 .dchip.k-tie{border-color:color-mix(in srgb,var(--tie) 45%,var(--line));color:color-mix(in srgb,var(--tie) 86%,#000);background:color-mix(in srgb,var(--tie) 8%,var(--card))}
 .diffmain b.nhnum{color:var(--nh)}
@@ -330,7 +347,7 @@ footer.foot a:hover{text-decoration:underline}
 <header>
   <div class="hubrow"><a class="hubback" href="index.html" aria-label="우리동네 정보 메인으로 돌아가기">← 우리동네 정보</a></div>
   <h1>동탄·병점·산본 아파트 실거래가</h1>
-  <p class="hsub">동탄1 · 동탄2 · 병점 · 산본 매매·전세·월세 한눈에</p>
+  <p class="hsub">동탄1 · 동탄2 · 병점 · 산본 매매·전세 한눈에</p>
   <div id="updated" role="status">불러오는 중…</div>
 </header>
 <div id="demo" role="alert" hidden>지금 보이는 숫자는 화면 확인용 <b>가짜 예시 데이터</b>입니다. 실거래가가 아닙니다.</div>
@@ -438,7 +455,7 @@ footer.foot a:hover{text-decoration:underline}
   <button type="button" class="morebtn" id="listMore" hidden></button>
 </section>
 
-<section class="card" aria-labelledby="newTitle">
+<section class="card" id="newCard" aria-labelledby="newTitle">
   <h2 id="newTitle">새로 확인된 거래</h2>
   <div class="row" id="ntype" role="group" aria-label="새로 확인된 거래 유형"></div>
   <div class="scroll" id="news"></div>
@@ -457,7 +474,7 @@ footer.foot a:hover{text-decoration:underline}
 (function(){
   const $ = id => document.getElementById(id);
   const AREAS = ["동탄1","동탄2","병점","산본"];
-  const TYPES = ["매매","전세","월세"];
+  const TYPES = ["매매","전세"]; // 월세는 취급하지 않음
   const RANKS = ["거래 많은 순","평단가 높은 아파트","평단가 높은 동네"];
   const RSORTS = ["금액 높은 순","계약일순"];
   const LSORTS = ["계약일순","최신 등록순 (NEW 우선)","금액 높은 순","금액 낮은 순","면적 큰 순"];
@@ -481,7 +498,8 @@ footer.foot a:hover{text-decoration:underline}
   let D = [], MS = [], UPDATED = "", U = {y:0,m:0,d:0};
   let TODAY_UPD = "", PREV_DATE = "", PREV_HIGH = null, HAS_PREV = false, CHANGES = [], NEWCNT = {}, NEW_TOTAL = 0;
   let NEW_HIGHS = new Map(), NH_AREA = {}, NH_SALES_TOTAL = 0, TIE_AREA = {}, TIE_SALES_TOTAL = 0;
-  const BTN_KEY = {};
+  let NEW_RECENT = {}, NEW_NEW = {}; // 오늘 신규 거래 수: NEW_RECENT=최근 카드(전용 30㎡ 이상), NEW_NEW=새로 확인된 거래(전체)
+  const BTN_KEY = {}, BADGE_FN = {};
 
   /* ---------- utils ---------- */
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -518,6 +536,7 @@ footer.foot a:hover{text-decoration:underline}
   /* ---------- buttons ---------- */
   function makeButtons(id, key, list, onChange, badgeFn){
     BTN_KEY[id] = key;
+    BADGE_FN[id] = badgeFn || null;
     const el = $(id);
     el.innerHTML = "";
     list.forEach(v => {
@@ -545,6 +564,23 @@ footer.foot a:hover{text-decoration:underline}
     const key = BTN_KEY[id];
     [...$(id).children].forEach(b => b.setAttribute("aria-pressed", String(S[key] === b.dataset.v)));
   }
+  function paintBadges(id){
+    const fn = BADGE_FN[id];
+    if(!fn) return;
+    [...$(id).children].forEach(b => {
+      const v = b.dataset.v;
+      const bd = fn(v);
+      const cur = b.querySelector(".tbadge");
+      if(!bd){
+        if(cur){ b.textContent = v; b.removeAttribute("title"); }
+        return;
+      }
+      const html = `<span>${esc(v)}</span><span class="tbadge${bd.chg ? " chgmark" : ""}">${esc(bd.text)}</span>`;
+      if(b.innerHTML !== html) b.innerHTML = html;
+      if(bd.title) b.title = bd.title; else b.removeAttribute("title");
+    });
+  }
+  function syncBadges(){ paintBadges("area"); paintBadges("rtype"); paintBadges("ntype"); }
 
   /* ---------- render: 타입별 최고가 ---------- */
   function highChange(area, label, cur){
@@ -707,7 +743,7 @@ footer.foot a:hover{text-decoration:underline}
     const href = mapUrl(r.r, `${r.dong} ${r.apt}`);
     const k = todayKey(r);
     const open = S.nhFlow === k;
-    const prevTitle = `직전 최고 ${eok(info.prevMax)} · ${info.prev.date}${info.prev.apt ? " · " + info.prev.apt : ""}${r.t === "월세" ? " (보증금 기준)" : ""}`;
+    const prevTitle = `직전 최고 ${eok(info.prevMax)} · ${info.prev.date}${info.prev.apt ? " · " + info.prev.apt : ""}`;
     return `<article class="nhcard" data-nh="${esc(k)}" tabindex="-1">
       <div class="nhtop">
         <span class="nhtag">🔥 ${esc(word)}</span>
@@ -727,7 +763,7 @@ footer.foot a:hover{text-decoration:underline}
     const href = mapUrl(r.r, `${r.dong} ${r.apt}`);
     const k = todayKey(r);
     const open = S.nhFlow === k;
-    const prevTitle = `이전 최고 ${eok(info.prevMax)} · ${info.prev.date}${info.prev.apt ? " · " + info.prev.apt : ""}${r.t === "월세" ? " (보증금 기준)" : ""}`;
+    const prevTitle = `이전 최고 ${eok(info.prevMax)} · ${info.prev.date}${info.prev.apt ? " · " + info.prev.apt : ""}`;
     return `<article class="tiecard" data-tie="${esc(k)}" tabindex="-1">
       <div class="nhtop">
         <span class="tietag">최고가 타이</span>
@@ -755,7 +791,7 @@ footer.foot a:hover{text-decoration:underline}
     </article>`;
   }
   function nhFlowHtml(r, info){
-    const what = r.t === "매매" ? "매매" : r.t === "전세" ? "전세" : "보증금";
+    const what = r.t === "매매" ? "매매" : "전세";
     const cvar = info.kind === "up" ? "var(--nh)" : "var(--tie)";
     return `<div class="flowbox nhflow" id="newFlowBox" style="--c:${cvar}">
       <div class="flowhead"><b>📈 ${esc(r.apt)} 전용 ${esc(info.m2)}㎡ 가격 흐름</b><small>월별 ${what} 중위가 (억원)</small></div>
@@ -792,7 +828,8 @@ footer.foot a:hover{text-decoration:underline}
     if(!TODAY_UPD){
       html = '<p class="empty">갱신 정보가 없어 오늘 등록된 거래를 표시할 수 없습니다.</p>';
     } else if(!sorted.length){
-      html = `<p class="empty">${esc(dayTxt)} 새로 등록된 ${esc(S.rt)} 거래가 없습니다.</p>`;
+      const go = goBtnHtml("rt", S.area, S.rt);
+      html = `<div class="emptywrap"><p class="empty">${esc(dayTxt)} 새로 등록된 ${esc(S.rt)} 거래가 없습니다.</p>${go}</div>`;
     } else {
       html = '<div class="todaylist">' + shown.map(r => {
         const h = NEW_HIGHS.get(r);
@@ -802,6 +839,9 @@ footer.foot a:hover{text-decoration:underline}
       }).join("") + '</div>';
     }
     $("recent").innerHTML = html;
+    $("recent").querySelectorAll("button.gobtn").forEach(el => {
+      el.addEventListener("click", () => jumpToNew(el.dataset.area, el.dataset.rt));
+    });
 
     const word = S.rt === "매매" ? "신고가" : "최고가";
     $("recentNote").innerHTML = TODAY_UPD
@@ -882,7 +922,10 @@ footer.foot a:hover{text-decoration:underline}
     $("news").innerHTML = !TODAY_UPD
       ? '<p class="empty">다음 갱신부터 새로 올라온 거래가 여기에 표시됩니다.</p>'
       : rows.length ? table(S.newsAll ? rows : rows.slice(0, 5), S.nt, false)
-      : `<p class="empty">${esc(day)} 새로 확인된 ${esc(S.nt)} 거래가 없습니다.${PREV_DATE ? ` 직전 갱신 기준일 ${esc(PREV_DATE)}.` : ""}</p>`;
+      : `<div class="emptywrap"><p class="empty">${esc(day)} 새로 확인된 ${esc(S.nt)} 거래가 없습니다.${PREV_DATE ? ` 직전 갱신 기준일 ${esc(PREV_DATE)}.` : ""}</p>${goBtnHtml("nt", S.area, S.nt)}</div>`;
+    $("news").querySelectorAll("button.gobtn").forEach(el => {
+      el.addEventListener("click", () => jumpToNewType(el.dataset.area, el.dataset.nt));
+    });
     const more = $("more");
     more.hidden = rows.length <= 5;
     more.textContent = S.newsAll ? "접기" : `더보기 (+${fmtInt(rows.length - 5)}건)`;
@@ -891,7 +934,7 @@ footer.foot a:hover{text-decoration:underline}
   /* ---------- table ---------- */
   function table(rows, type, showNew){
     if(!rows.length) return "";
-    const head = type === "월세" ? "보증금 / 월세" : "금액";
+    const head = "금액";
     return `<table>
       <thead><tr><th>계약일</th><th>단지</th><th>전용㎡·층</th><th>${head}</th></tr></thead>
       <tbody>${rows.map(r => {
@@ -978,7 +1021,7 @@ footer.foot a:hover{text-decoration:underline}
 
     const k = [
       {
-        t: `${S.type}${S.type === "월세" ? " 보증금" : ""} 중위가 (직전 3개월)`,
+        t: `${S.type} 중위가 (직전 3개월)`,
         v: eok(p),
         s: ch == null ? "그 전 3개월 거래 없음"
           : `그 전 3개월 대비 <span class="${ch > 0 ? "up" : ch < 0 ? "down" : ""}">${ch > 0 ? "▲ +" : ch < 0 ? "▼ " : ""}${Math.abs(ch).toFixed(1)}%${ch === 0 ? " (변동 없음)" : ""}</span>`
@@ -1108,7 +1151,7 @@ footer.foot a:hover{text-decoration:underline}
       const dongs = DONG[r];
       const dong = dongs[Math.floor(i / 7) % dongs.length];
       const t0 = new Date(Date.UTC(b.y, b.m - 1 - (i % 13), 1 + (i * 7) % 28));
-      const t = TYPES[Math.floor(i / 13) % 3];
+      const t = TYPES[Math.floor(i / 13) % TYPES.length];
       const m2 = M2[Math.floor(i / 11) % M2.length];
       const price = t === "매매" ? 50000 + (i * 37) % 9000 + (m2 > 90 ? 40000 : m2 >= 80 ? 15000 : m2 >= 70 ? 5000 : 0)
         : t === "전세" ? 30000 + (i * 29) % 6000 + (m2 > 90 ? 12000 : m2 >= 80 ? 4000 : 0)
@@ -1116,7 +1159,7 @@ footer.foot a:hover{text-decoration:underline}
       out.push({
         r, dong, apt: "예시아파트 " + "ABCDE"[i % 5], m2, floor: 1 + i % 25, t,
         date: ymd(t0.getUTCFullYear(), t0.getUTCMonth() + 1, t0.getUTCDate()),
-        price, rent: t === "월세" ? 60 + (i * 7) % 30 : 0
+        price, rent: 0
       });
     }
     out.sort((a, b2) => b2.date.localeCompare(a.date) || b2.price - a.price);
@@ -1186,6 +1229,88 @@ footer.foot a:hover{text-decoration:underline}
     const first = $("recent").querySelector(".nhcard");
     if(first && first.focus) first.focus({preventScroll:true});
   }
+  /* ---------- v4c: 오늘 새 실거래 바로가기 ---------- */
+  function countNew(tbl, area, type){ return (tbl[area] && tbl[area][type]) || 0; }
+  function sumNew(tbl, area){ return TYPES.reduce((s, t) => s + countNew(tbl, area, t), 0); }
+  function pickNewTarget(){
+    if(!TODAY_UPD) return null;
+    const totalRecent = AREAS.reduce((s, a) => s + sumNew(NEW_RECENT, a), 0);
+    const tbl = totalRecent > 0 ? NEW_RECENT : NEW_NEW;
+    let area = sumNew(tbl, S.area) > 0 ? S.area : "";
+    if(!area){
+      let best = 0;
+      AREAS.forEach(a => { const n = sumNew(tbl, a); if(n > best){ best = n; area = a; } });
+    }
+    if(!area) return null;
+    const rt = countNew(tbl, area, S.rt) > 0 ? S.rt : (TYPES.find(t => countNew(tbl, area, t) > 0) || "");
+    return rt ? {area, rt} : null;
+  }
+  function goBtnHtml(kind, area, curType){
+    if(!TODAY_UPD) return "";
+    const tbl = kind === "rt" ? NEW_RECENT : NEW_NEW;
+    const items = [];
+    TYPES.forEach(t => {
+      if(t === curType) return;
+      const n = countNew(tbl, area, t);
+      if(n > 0) items.push({area, type: t, n, label: `${t} ${fmtInt(n)}건 바로 보기 →`});
+    });
+    if(!items.length){
+      AREAS.forEach(a => {
+        if(a === area) return;
+        TYPES.forEach(t => {
+          const n = countNew(tbl, a, t);
+          if(n > 0) items.push({area: a, type: t, n, label: `${a} ${t} ${fmtInt(n)}건 바로 보기 →`});
+        });
+      });
+      items.sort((x, y) => y.n - x.n);
+    }
+    if(!items.length) return "";
+    const attr = kind === "rt" ? "rt" : "nt";
+    return `<div class="emptygo">${items.slice(0, 6).map(x => `<button type="button" class="gobtn" data-area="${esc(x.area)}" data-${attr}="${esc(x.type)}">${esc(x.label)}</button>`).join("")}</div>`;
+  }
+  function flashNewCards(){
+    const cards = [...$("recent").querySelectorAll(".todaylist > article")];
+    cards.forEach(c => { c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); });
+    clearTimeout(flashNewCards._t);
+    if(cards.length) flashNewCards._t = setTimeout(() => cards.forEach(c => c.classList.remove("flash")), 3200);
+    const first = cards[0];
+    if(first){
+      if(!first.hasAttribute("tabindex")) first.setAttribute("tabindex", "-1");
+      if(first.focus) first.focus({preventScroll:true});
+    }
+  }
+  function jumpToNew(area, rt){
+    const tg = (area && rt) ? {area, rt} : pickNewTarget();
+    if(!tg) return;
+    if(S.area !== tg.area){
+      S.area = tg.area; syncButtons("area");
+      S.open = 2; S.flow = false; S.listN = PAGE; S.onlyNew = false;
+    }
+    S.dong = "";
+    S.rt = tg.rt; syncButtons("rtype");
+    S.type = tg.rt; syncButtons("type");
+    S.todayAll = true; S.nhFlow = "";
+    drawAll();
+    const card = $("recentCard");
+    if(card && card.scrollIntoView) card.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+    flashNewCards();
+  }
+  function jumpToNewType(area, nt){
+    if(!area || !nt) return;
+    if(S.area !== area){
+      S.area = area; syncButtons("area");
+      S.open = 2; S.flow = false; S.dong = "";
+      S.listN = PAGE; S.onlyNew = false; S.todayAll = false; S.nhFlow = "";
+    }
+    S.nt = nt; syncButtons("ntype"); S.newsAll = false;
+    drawAll();
+    const card = $("newCard");
+    if(card && card.scrollIntoView) card.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+    const rows = [...$("news").querySelectorAll("tbody tr")];
+    rows.forEach(tr => { tr.classList.remove("flashrow"); void tr.offsetWidth; tr.classList.add("flashrow"); });
+    clearTimeout(jumpToNewType._t);
+    if(rows.length) jumpToNewType._t = setTimeout(() => rows.forEach(tr => tr.classList.remove("flashrow")), 3300);
+  }
   function drawDiff(){
     const n = NEW_TOTAL;
     const upN = CHANGES.filter(c => c.kind === "up").length;
@@ -1197,6 +1322,9 @@ footer.foot a:hover{text-decoration:underline}
       ? `<a class="nhlink" id="diffNhLink" href="#recentCard" data-area="${esc(firstNhArea())}" aria-label="단지 신고가 ${fmtInt(nh)}건 — 오늘 등록된 실거래가 보기">단지 신고가 <b>${fmtInt(nh)}건</b></a>`
       : `단지 신고가 <b class="nhnum">${fmtInt(nh)}건</b>`;
     const tieHtml = tie > 0 ? `최고가 타이 <b class="tienum">${fmtInt(tie)}건</b>` : "";
+    const newHtml = n > 0
+      ? `<a class="newlink" id="diffNewLink" href="#recentCard" aria-label="오늘 새 실거래 ${fmtInt(n)}건 — 오늘 등록된 실거래가로 바로가기">오늘 새 실거래 <b>${fmtInt(n)}건</b><span class="newgo" aria-hidden="true">↓</span></a>`
+      : `오늘 새 실거래 <b class="ac">${fmtInt(n)}건</b>`;
     $("diffRange").textContent = TODAY_UPD
       ? (HAS_PREV && PREV_DATE
         ? `${PREV_DATE === TODAY_UPD ? "같은 날 직전 갱신" : "어제(" + PREV_DATE.slice(5) + ")"} → 오늘(${TODAY_UPD.slice(5)}) 기준`
@@ -1207,7 +1335,7 @@ footer.foot a:hover{text-decoration:underline}
       html = '<span class="none">갱신 정보가 없어 변동을 표시할 수 없습니다.</span>';
     } else if(!HAS_PREV){
       html = (n > 0
-        ? `오늘 새 실거래 <b class="ac">${fmtInt(n)}건</b> · ${nhHtml}${tie ? " · " + tieHtml : ""}`
+        ? `${newHtml} · ${nhHtml}${tie ? " · " + tieHtml : ""}`
         : `<span class="none">오늘 새로 확인된 거래 없음</span> · ${nhHtml}`)
         + `<small>직전 기준 최고가 정보가 없어 지역 최고가 변동 표시는 다음 갱신부터 나옵니다.</small>`;
     } else if(n === 0 && CHANGES.length === 0){
@@ -1216,7 +1344,7 @@ footer.foot a:hover{text-decoration:underline}
       const extras = [];
       if(downN) extras.push(`지역 최고가 변경 <b class="down">${fmtInt(downN)}건</b>`);
       if(newN) extras.push(`신규 타입 <b class="ac">${fmtInt(newN)}건</b>`);
-      html = `오늘 새 실거래 <b class="ac">${fmtInt(n)}건</b> · ${nhHtml}${tie ? " · " + tieHtml : ""} · 지역 최고가 갱신 <b class="up">${fmtInt(upN)}건</b>`
+      html = `${newHtml} · ${nhHtml}${tie ? " · " + tieHtml : ""} · 지역 최고가 갱신 <b class="up">${fmtInt(upN)}건</b>`
         + (extras.length ? ` · ${extras.join(" · ")}` : "")
         + (n === 0 ? `<small>오늘 새로 등록된 거래는 없지만 최고가가 달라진 타입이 있습니다.</small>` : "");
     }
@@ -1251,10 +1379,18 @@ footer.foot a:hover{text-decoration:underline}
       ev.preventDefault();
       jumpToToday(nhLink.dataset.area || firstNhArea());
     });
+    const newLink = $("diffNewLink");
+    if(newLink) newLink.addEventListener("click", ev => {
+      ev.preventDefault();
+      jumpToNew(); // 클릭 시점의 선택 지역·유형 기준으로 목표를 다시 계산
+    });
   }
 
   function start(data){
-    D = normalize(data);
+    // 월세 거래는 표시·집계하지 않음 (매매·전세만 취급)
+    const src = (data && typeof data === "object") ? data : {};
+    const onlySaleJeonse = Array.isArray(src.rows) ? src.rows.filter(r => !r || String(r.t == null ? "" : r.t).trim() !== "월세") : [];
+    D = normalize(Object.assign({}, src, {rows: onlySaleJeonse}));
     UPDATED = String((data && data.updated) == null ? "" : data.updated).trim();
     U = parseUpdated(UPDATED);
     MS = Array.from({length:13}, (_, i) => {
@@ -1266,8 +1402,19 @@ footer.foot a:hover{text-decoration:underline}
     PREV_HIGH = (data && data.prev_high && typeof data.prev_high === "object" && !Array.isArray(data.prev_high)) ? data.prev_high : null;
     HAS_PREV = !!(PREV_HIGH && Object.keys(PREV_HIGH).some(k => String(k).split("|")[1] === "매매"));
     NEW_TOTAL = D.filter(isNewRow).length;
-    NEWCNT = {};
-    AREAS.forEach(a => { NEWCNT[a] = D.filter(r => isNewRow(r) && r.r === a).length; });
+    NEWCNT = {}; NEW_RECENT = {}; NEW_NEW = {};
+    AREAS.forEach(a => {
+      NEWCNT[a] = 0; NEW_RECENT[a] = {}; NEW_NEW[a] = {};
+      TYPES.forEach(t => { NEW_RECENT[a][t] = 0; NEW_NEW[a][t] = 0; });
+    });
+    D.forEach(r => {
+      if(!isNewRow(r)) return;
+      if(NEWCNT[r.r] != null) NEWCNT[r.r]++;
+      if(NEW_NEW[r.r] && NEW_NEW[r.r][r.t] != null){
+        NEW_NEW[r.r][r.t]++;
+        if(r.m2 >= MIN_M2) NEW_RECENT[r.r][r.t]++;
+      }
+    });
     CHANGES = highChangesAll();
     computeNewHighs();
     S.dong = ""; S.open = 2; S.flow = false; S.listN = PAGE; S.newsAll = false; S.onlyNew = false;
@@ -1278,7 +1425,7 @@ footer.foot a:hover{text-decoration:underline}
     buildControls();
     drawAll();
   }
-  function drawAll(){ drawDiff(); drawTop(); drawRecent(); drawRank(); drawNew(); draw(); }
+  function drawAll(){ drawDiff(); drawTop(); drawRecent(); drawRank(); drawNew(); draw(); syncBadges(); }
 
   function buildControls(){
     makeButtons("area", "area", AREAS, () => { S.dong = ""; S.open = 2; S.flow = false; S.listN = PAGE; S.onlyNew = false; S.todayAll = false; S.nhFlow = ""; drawAll(); },
@@ -1289,9 +1436,17 @@ footer.foot a:hover{text-decoration:underline}
         return c > 0 ? {text: "▲", chg: true, title: `어제 대비 최고가 변동 ${c}건`} : null;
       });
     makeButtons("type", "type", TYPES, () => { S.listN = PAGE; draw(); });
-    makeButtons("ntype", "nt", TYPES, () => { S.newsAll = false; drawNew(); });
+    makeButtons("ntype", "nt", TYPES, () => { S.newsAll = false; drawNew(); },
+      v => {
+        const n = countNew(NEW_NEW, S.area, v);
+        return n > 0 ? {text: fmtInt(n), chg: false, title: `${S.area} 오늘 새로 확인된 ${v} 거래 ${fmtInt(n)}건`} : null;
+      });
     makeButtons("rank", "rank", RANKS, drawRank);
-    makeButtons("rtype", "rt", TYPES, () => { S.todayAll = false; S.nhFlow = ""; drawRecent(); });
+    makeButtons("rtype", "rt", TYPES, () => { S.todayAll = false; S.nhFlow = ""; drawRecent(); },
+      v => {
+        const n = countNew(NEW_RECENT, S.area, v);
+        return n > 0 ? {text: fmtInt(n), chg: false, title: `${S.area} 오늘 새로 등록된 ${v} 거래 ${fmtInt(n)}건`} : null;
+      });
     makeButtons("rsort", "rsort", RSORTS, () => { drawRecent(); });
 
     $("size").value = $("size").value || "60,86";
